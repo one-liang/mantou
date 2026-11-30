@@ -23,7 +23,7 @@ const colors = computed(() => spineColor(props.book.coverColor))
 const numeral = computed(() => volumeNumber(props.book.title) ?? String(props.index + 1))
 const reading = computed(() => !!props.book.progress && !isFinished(props.book))
 const finished = computed(() => isFinished(props.book))
-/** 栞露出的位置：讀越多越往書背下方 */
+/** 栞露出的高度：讀越多露出越多（最多多 6px） */
 const bookmarkOffset = computed(() => {
   if (!props.book.progress) return 0
   return Math.round((props.book.progress.page / Math.max(1, props.book.pageCount - 1)) * 100)

@@ -1,0 +1,828 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T12:19:45.047Z",
+  "title": "Design System: Mantou 饅頭",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "栞芥末金 Shiori Mustard",
+        "canonical": "oklch(0.8 0.13 82)",
+        "tonalRamp": [
+          "oklch(0.150 0.13 82)",
+          "oklch(0.264 0.13 82)",
+          "oklch(0.379 0.13 82)",
+          "oklch(0.493 0.13 82)",
+          "oklch(0.607 0.13 82)",
+          "oklch(0.721 0.13 82)",
+          "oklch(0.836 0.13 82)",
+          "oklch(0.950 0.13 82)"
+        ]
+      },
+      "primary-foreground": {
+        "role": "primary",
+        "displayName": "栞上字 On Shiori（深色）",
+        "canonical": "oklch(0.2 0.02 70)",
+        "tonalRamp": [
+          "oklch(0.150 0.02 70)",
+          "oklch(0.264 0.02 70)",
+          "oklch(0.379 0.02 70)",
+          "oklch(0.493 0.02 70)",
+          "oklch(0.607 0.02 70)",
+          "oklch(0.721 0.02 70)",
+          "oklch(0.836 0.02 70)",
+          "oklch(0.950 0.02 70)"
+        ]
+      },
+      "primary-foreground-light": {
+        "role": "primary",
+        "displayName": "栞上字 On Shiori（淺色）",
+        "canonical": "oklch(0.22 0.02 70)",
+        "tonalRamp": [
+          "oklch(0.150 0.02 70)",
+          "oklch(0.264 0.02 70)",
+          "oklch(0.379 0.02 70)",
+          "oklch(0.493 0.02 70)",
+          "oklch(0.607 0.02 70)",
+          "oklch(0.721 0.02 70)",
+          "oklch(0.836 0.02 70)",
+          "oklch(0.950 0.02 70)"
+        ]
+      },
+      "primary-ink": {
+        "role": "primary",
+        "displayName": "栞墨 Shiori Ink（深色，等於 primary）",
+        "canonical": "oklch(0.8 0.13 82)",
+        "tonalRamp": [
+          "oklch(0.150 0.13 82)",
+          "oklch(0.264 0.13 82)",
+          "oklch(0.379 0.13 82)",
+          "oklch(0.493 0.13 82)",
+          "oklch(0.607 0.13 82)",
+          "oklch(0.721 0.13 82)",
+          "oklch(0.836 0.13 82)",
+          "oklch(0.950 0.13 82)"
+        ]
+      },
+      "primary-ink-light": {
+        "role": "primary",
+        "displayName": "栞墨 Shiori Ink（淺色紙底壓深）",
+        "canonical": "oklch(0.55 0.12 75)",
+        "tonalRamp": [
+          "oklch(0.150 0.12 75)",
+          "oklch(0.264 0.12 75)",
+          "oklch(0.379 0.12 75)",
+          "oklch(0.493 0.12 75)",
+          "oklch(0.607 0.12 75)",
+          "oklch(0.721 0.12 75)",
+          "oklch(0.836 0.12 75)",
+          "oklch(0.950 0.12 75)"
+        ]
+      },
+      "spine-fallback": {
+        "role": "secondary",
+        "displayName": "無封面書背 Blank Spine",
+        "canonical": "oklch(0.36 0.01 70)",
+        "tonalRamp": [
+          "oklch(0.150 0.01 70)",
+          "oklch(0.264 0.01 70)",
+          "oklch(0.379 0.01 70)",
+          "oklch(0.493 0.01 70)",
+          "oklch(0.607 0.01 70)",
+          "oklch(0.721 0.01 70)",
+          "oklch(0.836 0.01 70)",
+          "oklch(0.950 0.01 70)"
+        ]
+      },
+      "spine-bone": {
+        "role": "secondary",
+        "displayName": "書背骨白字 Spine Bone",
+        "canonical": "oklch(0.95 0.012 85)",
+        "tonalRamp": [
+          "oklch(0.150 0.012 85)",
+          "oklch(0.264 0.012 85)",
+          "oklch(0.379 0.012 85)",
+          "oklch(0.493 0.012 85)",
+          "oklch(0.607 0.012 85)",
+          "oklch(0.721 0.012 85)",
+          "oklch(0.836 0.012 85)",
+          "oklch(0.950 0.012 85)"
+        ]
+      },
+      "spine-sumi": {
+        "role": "secondary",
+        "displayName": "書背墨字 Spine Sumi",
+        "canonical": "oklch(0.2 0.015 70)",
+        "tonalRamp": [
+          "oklch(0.150 0.015 70)",
+          "oklch(0.264 0.015 70)",
+          "oklch(0.379 0.015 70)",
+          "oklch(0.493 0.015 70)",
+          "oklch(0.607 0.015 70)",
+          "oklch(0.721 0.015 70)",
+          "oklch(0.836 0.015 70)",
+          "oklch(0.950 0.015 70)"
+        ]
+      },
+      "background": {
+        "role": "neutral",
+        "displayName": "暗室近黑 Darkroom",
+        "canonical": "oklch(0.165 0.006 70)",
+        "tonalRamp": [
+          "oklch(0.150 0.006 70)",
+          "oklch(0.264 0.006 70)",
+          "oklch(0.379 0.006 70)",
+          "oklch(0.493 0.006 70)",
+          "oklch(0.607 0.006 70)",
+          "oklch(0.721 0.006 70)",
+          "oklch(0.836 0.006 70)",
+          "oklch(0.950 0.006 70)"
+        ]
+      },
+      "background-light": {
+        "role": "neutral",
+        "displayName": "米白紙 Paper",
+        "canonical": "oklch(0.965 0.006 85)",
+        "tonalRamp": [
+          "oklch(0.150 0.006 85)",
+          "oklch(0.264 0.006 85)",
+          "oklch(0.379 0.006 85)",
+          "oklch(0.493 0.006 85)",
+          "oklch(0.607 0.006 85)",
+          "oklch(0.721 0.006 85)",
+          "oklch(0.836 0.006 85)",
+          "oklch(0.950 0.006 85)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "骨白 Bone",
+        "canonical": "oklch(0.93 0.012 85)",
+        "tonalRamp": [
+          "oklch(0.150 0.012 85)",
+          "oklch(0.264 0.012 85)",
+          "oklch(0.379 0.012 85)",
+          "oklch(0.493 0.012 85)",
+          "oklch(0.607 0.012 85)",
+          "oklch(0.721 0.012 85)",
+          "oklch(0.836 0.012 85)",
+          "oklch(0.950 0.012 85)"
+        ]
+      },
+      "foreground-light": {
+        "role": "neutral",
+        "displayName": "墨 Sumi",
+        "canonical": "oklch(0.21 0.012 70)",
+        "tonalRamp": [
+          "oklch(0.150 0.012 70)",
+          "oklch(0.264 0.012 70)",
+          "oklch(0.379 0.012 70)",
+          "oklch(0.493 0.012 70)",
+          "oklch(0.607 0.012 70)",
+          "oklch(0.721 0.012 70)",
+          "oklch(0.836 0.012 70)",
+          "oklch(0.950 0.012 70)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "書櫃內壁 Cabinet（card）",
+        "canonical": "oklch(0.205 0.007 70)",
+        "tonalRamp": [
+          "oklch(0.150 0.007 70)",
+          "oklch(0.264 0.007 70)",
+          "oklch(0.379 0.007 70)",
+          "oklch(0.493 0.007 70)",
+          "oklch(0.607 0.007 70)",
+          "oklch(0.721 0.007 70)",
+          "oklch(0.836 0.007 70)",
+          "oklch(0.950 0.007 70)"
+        ]
+      },
+      "card-light": {
+        "role": "neutral",
+        "displayName": "紙面 Cabinet（card，淺色）",
+        "canonical": "oklch(0.985 0.004 85)",
+        "tonalRamp": [
+          "oklch(0.150 0.004 85)",
+          "oklch(0.264 0.004 85)",
+          "oklch(0.379 0.004 85)",
+          "oklch(0.493 0.004 85)",
+          "oklch(0.607 0.004 85)",
+          "oklch(0.721 0.004 85)",
+          "oklch(0.836 0.004 85)",
+          "oklch(0.950 0.004 85)"
+        ]
+      },
+      "popover": {
+        "role": "neutral",
+        "displayName": "書櫃內壁 Cabinet（popover）",
+        "canonical": "oklch(0.215 0.007 70)",
+        "tonalRamp": [
+          "oklch(0.150 0.007 70)",
+          "oklch(0.264 0.007 70)",
+          "oklch(0.379 0.007 70)",
+          "oklch(0.493 0.007 70)",
+          "oklch(0.607 0.007 70)",
+          "oklch(0.721 0.007 70)",
+          "oklch(0.836 0.007 70)",
+          "oklch(0.950 0.007 70)"
+        ]
+      },
+      "popover-light": {
+        "role": "neutral",
+        "displayName": "紙面 Cabinet（popover，淺色）",
+        "canonical": "oklch(0.985 0.004 85)",
+        "tonalRamp": [
+          "oklch(0.150 0.004 85)",
+          "oklch(0.264 0.004 85)",
+          "oklch(0.379 0.004 85)",
+          "oklch(0.493 0.004 85)",
+          "oklch(0.607 0.004 85)",
+          "oklch(0.721 0.004 85)",
+          "oklch(0.836 0.004 85)",
+          "oklch(0.950 0.004 85)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "書櫃內壁 Cabinet（secondary）",
+        "canonical": "oklch(0.26 0.008 70)",
+        "tonalRamp": [
+          "oklch(0.150 0.008 70)",
+          "oklch(0.264 0.008 70)",
+          "oklch(0.379 0.008 70)",
+          "oklch(0.493 0.008 70)",
+          "oklch(0.607 0.008 70)",
+          "oklch(0.721 0.008 70)",
+          "oklch(0.836 0.008 70)",
+          "oklch(0.950 0.008 70)"
+        ]
+      },
+      "secondary-light": {
+        "role": "neutral",
+        "displayName": "紙面 Cabinet（secondary，淺色）",
+        "canonical": "oklch(0.92 0.008 85)",
+        "tonalRamp": [
+          "oklch(0.150 0.008 85)",
+          "oklch(0.264 0.008 85)",
+          "oklch(0.379 0.008 85)",
+          "oklch(0.493 0.008 85)",
+          "oklch(0.607 0.008 85)",
+          "oklch(0.721 0.008 85)",
+          "oklch(0.836 0.008 85)",
+          "oklch(0.950 0.008 85)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "書櫃內壁 Cabinet（muted）",
+        "canonical": "oklch(0.24 0.007 70)",
+        "tonalRamp": [
+          "oklch(0.150 0.007 70)",
+          "oklch(0.264 0.007 70)",
+          "oklch(0.379 0.007 70)",
+          "oklch(0.493 0.007 70)",
+          "oklch(0.607 0.007 70)",
+          "oklch(0.721 0.007 70)",
+          "oklch(0.836 0.007 70)",
+          "oklch(0.950 0.007 70)"
+        ]
+      },
+      "muted-light": {
+        "role": "neutral",
+        "displayName": "紙面 Cabinet（muted，淺色）",
+        "canonical": "oklch(0.92 0.008 85)",
+        "tonalRamp": [
+          "oklch(0.150 0.008 85)",
+          "oklch(0.264 0.008 85)",
+          "oklch(0.379 0.008 85)",
+          "oklch(0.493 0.008 85)",
+          "oklch(0.607 0.008 85)",
+          "oklch(0.721 0.008 85)",
+          "oklch(0.836 0.008 85)",
+          "oklch(0.950 0.008 85)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "舊紙灰 Faded Paper",
+        "canonical": "oklch(0.72 0.012 80)",
+        "tonalRamp": [
+          "oklch(0.150 0.012 80)",
+          "oklch(0.264 0.012 80)",
+          "oklch(0.379 0.012 80)",
+          "oklch(0.493 0.012 80)",
+          "oklch(0.607 0.012 80)",
+          "oklch(0.721 0.012 80)",
+          "oklch(0.836 0.012 80)",
+          "oklch(0.950 0.012 80)"
+        ]
+      },
+      "muted-foreground-light": {
+        "role": "neutral",
+        "displayName": "舊紙灰 Faded Paper（淺色）",
+        "canonical": "oklch(0.45 0.012 70)",
+        "tonalRamp": [
+          "oklch(0.150 0.012 70)",
+          "oklch(0.264 0.012 70)",
+          "oklch(0.379 0.012 70)",
+          "oklch(0.493 0.012 70)",
+          "oklch(0.607 0.012 70)",
+          "oklch(0.721 0.012 70)",
+          "oklch(0.836 0.012 70)",
+          "oklch(0.950 0.012 70)"
+        ]
+      },
+      "accent": {
+        "role": "neutral",
+        "displayName": "書櫃內壁 Cabinet（accent / hover）",
+        "canonical": "oklch(0.28 0.01 70)",
+        "tonalRamp": [
+          "oklch(0.150 0.01 70)",
+          "oklch(0.264 0.01 70)",
+          "oklch(0.379 0.01 70)",
+          "oklch(0.493 0.01 70)",
+          "oklch(0.607 0.01 70)",
+          "oklch(0.721 0.01 70)",
+          "oklch(0.836 0.01 70)",
+          "oklch(0.950 0.01 70)"
+        ]
+      },
+      "accent-light": {
+        "role": "neutral",
+        "displayName": "紙面 Cabinet（accent / hover，淺色）",
+        "canonical": "oklch(0.9 0.01 85)",
+        "tonalRamp": [
+          "oklch(0.150 0.01 85)",
+          "oklch(0.264 0.01 85)",
+          "oklch(0.379 0.01 85)",
+          "oklch(0.493 0.01 85)",
+          "oklch(0.607 0.01 85)",
+          "oklch(0.721 0.01 85)",
+          "oklch(0.836 0.01 85)",
+          "oklch(0.950 0.01 85)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "髮線 Hairline",
+        "canonical": "oklch(0.93 0.012 85 / 10%)",
+        "tonalRamp": [
+          "oklch(0.150 0.012 85)",
+          "oklch(0.264 0.012 85)",
+          "oklch(0.379 0.012 85)",
+          "oklch(0.493 0.012 85)",
+          "oklch(0.607 0.012 85)",
+          "oklch(0.721 0.012 85)",
+          "oklch(0.836 0.012 85)",
+          "oklch(0.950 0.012 85)"
+        ]
+      },
+      "border-light": {
+        "role": "neutral",
+        "displayName": "髮線 Hairline（淺色）",
+        "canonical": "oklch(0.21 0.012 70 / 12%)",
+        "tonalRamp": [
+          "oklch(0.150 0.012 70)",
+          "oklch(0.264 0.012 70)",
+          "oklch(0.379 0.012 70)",
+          "oklch(0.493 0.012 70)",
+          "oklch(0.607 0.012 70)",
+          "oklch(0.721 0.012 70)",
+          "oklch(0.836 0.012 70)",
+          "oklch(0.950 0.012 70)"
+        ]
+      },
+      "ring": {
+        "role": "neutral",
+        "displayName": "焦點環 Focus Ring",
+        "canonical": "oklch(0.8 0.13 82 / 70%)",
+        "tonalRamp": [
+          "oklch(0.150 0.13 82)",
+          "oklch(0.264 0.13 82)",
+          "oklch(0.379 0.13 82)",
+          "oklch(0.493 0.13 82)",
+          "oklch(0.607 0.13 82)",
+          "oklch(0.721 0.13 82)",
+          "oklch(0.836 0.13 82)",
+          "oklch(0.950 0.13 82)"
+        ]
+      },
+      "ring-light": {
+        "role": "neutral",
+        "displayName": "焦點環 Focus Ring（淺色）",
+        "canonical": "oklch(0.62 0.13 78)",
+        "tonalRamp": [
+          "oklch(0.150 0.13 78)",
+          "oklch(0.264 0.13 78)",
+          "oklch(0.379 0.13 78)",
+          "oklch(0.493 0.13 78)",
+          "oklch(0.607 0.13 78)",
+          "oklch(0.721 0.13 78)",
+          "oklch(0.836 0.13 78)",
+          "oklch(0.950 0.13 78)"
+        ]
+      },
+      "destructive": {
+        "role": "neutral",
+        "displayName": "朱 Vermilion",
+        "canonical": "oklch(0.68 0.19 25)",
+        "tonalRamp": [
+          "oklch(0.150 0.19 25)",
+          "oklch(0.264 0.19 25)",
+          "oklch(0.379 0.19 25)",
+          "oklch(0.493 0.19 25)",
+          "oklch(0.607 0.19 25)",
+          "oklch(0.721 0.19 25)",
+          "oklch(0.836 0.19 25)",
+          "oklch(0.950 0.19 25)"
+        ]
+      },
+      "destructive-light": {
+        "role": "neutral",
+        "displayName": "朱 Vermilion（淺色）",
+        "canonical": "oklch(0.55 0.2 27)",
+        "tonalRamp": [
+          "oklch(0.150 0.2 27)",
+          "oklch(0.264 0.2 27)",
+          "oklch(0.379 0.2 27)",
+          "oklch(0.493 0.2 27)",
+          "oklch(0.607 0.2 27)",
+          "oklch(0.721 0.2 27)",
+          "oklch(0.836 0.2 27)",
+          "oklch(0.950 0.2 27)"
+        ]
+      },
+      "shelf": {
+        "role": "neutral",
+        "displayName": "層板面 Shelf Board",
+        "canonical": "oklch(0.215 0.007 70)",
+        "tonalRamp": [
+          "oklch(0.150 0.007 70)",
+          "oklch(0.264 0.007 70)",
+          "oklch(0.379 0.007 70)",
+          "oklch(0.493 0.007 70)",
+          "oklch(0.607 0.007 70)",
+          "oklch(0.721 0.007 70)",
+          "oklch(0.836 0.007 70)",
+          "oklch(0.950 0.007 70)"
+        ]
+      },
+      "shelf-light": {
+        "role": "neutral",
+        "displayName": "層板面 Shelf Board（淺色）",
+        "canonical": "oklch(0.9 0.01 80)",
+        "tonalRamp": [
+          "oklch(0.150 0.01 80)",
+          "oklch(0.264 0.01 80)",
+          "oklch(0.379 0.01 80)",
+          "oklch(0.493 0.01 80)",
+          "oklch(0.607 0.01 80)",
+          "oklch(0.721 0.01 80)",
+          "oklch(0.836 0.01 80)",
+          "oklch(0.950 0.01 80)"
+        ]
+      },
+      "shelf-edge": {
+        "role": "neutral",
+        "displayName": "層板緣 Shelf Lip",
+        "canonical": "oklch(0.29 0.009 70)",
+        "tonalRamp": [
+          "oklch(0.150 0.009 70)",
+          "oklch(0.264 0.009 70)",
+          "oklch(0.379 0.009 70)",
+          "oklch(0.493 0.009 70)",
+          "oklch(0.607 0.009 70)",
+          "oklch(0.721 0.009 70)",
+          "oklch(0.836 0.009 70)",
+          "oklch(0.950 0.009 70)"
+        ]
+      },
+      "shelf-edge-light": {
+        "role": "neutral",
+        "displayName": "層板緣 Shelf Lip（淺色）",
+        "canonical": "oklch(0.82 0.012 75)",
+        "tonalRamp": [
+          "oklch(0.150 0.012 75)",
+          "oklch(0.264 0.012 75)",
+          "oklch(0.379 0.012 75)",
+          "oklch(0.493 0.012 75)",
+          "oklch(0.607 0.012 75)",
+          "oklch(0.721 0.012 75)",
+          "oklch(0.836 0.012 75)",
+          "oklch(0.950 0.012 75)"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "閱讀器底 Reading Dark",
+        "canonical": "oklch(0.11 0.004 70)",
+        "tonalRamp": [
+          "oklch(0.150 0.004 70)",
+          "oklch(0.264 0.004 70)",
+          "oklch(0.379 0.004 70)",
+          "oklch(0.493 0.004 70)",
+          "oklch(0.607 0.004 70)",
+          "oklch(0.721 0.004 70)",
+          "oklch(0.836 0.004 70)",
+          "oklch(0.950 0.004 70)"
+        ]
+      },
+      "page-light": {
+        "role": "neutral",
+        "displayName": "閱讀器底 Reading Paper（淺色）",
+        "canonical": "oklch(0.94 0.006 85)",
+        "tonalRamp": [
+          "oklch(0.150 0.006 85)",
+          "oklch(0.264 0.006 85)",
+          "oklch(0.379 0.006 85)",
+          "oklch(0.493 0.006 85)",
+          "oklch(0.607 0.006 85)",
+          "oklch(0.721 0.006 85)",
+          "oklch(0.836 0.006 85)",
+          "oklch(0.950 0.006 85)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "numeral-display": {
+        "displayName": "Numeral Display",
+        "purpose": "正在看區「還有 N 頁」的 N。Archivo Variable 寬度 62%，實作為 font-stretch: 62%。"
+      },
+      "numeral-spine": {
+        "displayName": "Numeral Spine",
+        "purpose": "書背底部的卷數；正在看那本的書背條用 20px。"
+      },
+      "numeral-folio": {
+        "displayName": "Numeral Folio",
+        "purpose": "閱讀器頁碼列：目前頁 700 栞墨、總頁數 600 舊紙灰。"
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "頂列字標 Mantou。"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "正在看的作品名（640px 以上 24px）、空書架標題（24px）。"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "書架上每部作品的名稱；閱讀器書名用 15px。"
+      },
+      "spine-title": {
+        "displayName": "Spine Title",
+        "purpose": "書背直排書名（writing-mode: vertical-rl），最高 132px。"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "說明文字。"
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "按鈕文字、書架區名、狀態行。"
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "「看到第 N 頁，共 M 頁」這類補充行。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "pulled-out-lift",
+        "value": "0 18px 40px -18px rgb(0 0 0 / 0.7)",
+        "purpose": "只給被抽出的書背與正在看那本，固定搭配 translateY(-8px)。"
+      },
+      {
+        "name": "shiori-cut-out",
+        "value": "0 0 0 2px var(--background)",
+        "purpose": "栞外圍一圈底色，像插在書背與底之間的一張紙。"
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid var(--ring); outline-offset: 2px",
+        "purpose": "全域 :focus-visible；書背 outline-offset 4px；按鈕與輸入框改用邊框換色加 3px ring/50%。"
+      },
+      {
+        "name": "page-turn-shade",
+        "value": "leaf: black, opacity = |angle| / 90 × 0.32; base: black, opacity = 0.5 × covered",
+        "purpose": "3D 翻頁中的明暗，只在動畫時存在。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "CSS 位移：抽出上浮、書背 hover、工具列進出。"
+      },
+      {
+        "name": "pull-out",
+        "value": "GSAP width 46px → 190px, 0.55s expo.out",
+        "purpose": "點書背抽出、展開成書背＋封面。"
+      },
+      {
+        "name": "push-back",
+        "value": "GSAP width 190px → 46px, 0.35s power3.out",
+        "purpose": "收回抽出的書。"
+      },
+      {
+        "name": "lift",
+        "value": "translate 500ms ease-out-expo, -8px（正在看 hover -12px）",
+        "purpose": "被抽出的書上浮。"
+      },
+      {
+        "name": "spine-hover",
+        "value": "translate 300ms ease-out-expo, -6px",
+        "purpose": "未抽出書背的 hover 提示。"
+      },
+      {
+        "name": "toolbar",
+        "value": "translate + opacity 300ms ease-out-expo",
+        "purpose": "閱讀器工具列收起與叫出。"
+      },
+      {
+        "name": "page-turn",
+        "value": "GSAP rotationY 0 → 180deg, perspective 2400px, settle clamp(0.12s, remaining × 0.6 / (1 + speed × 1.6), 0.6s), power2.out 完成 / power3.out 退回",
+        "purpose": "3D 翻頁；右往左以右緣為軸。進度 > 0.38 或速度 > 0.45px/ms 完成，反向 > 0.3px/ms 退回。"
+      },
+      {
+        "name": "zoom",
+        "value": "GSAP 0.32s power3.out, 雙擊 2.5×, 最大 5×",
+        "purpose": "閱讀器放大縮小。"
+      },
+      {
+        "name": "reduced-motion",
+        "value": "useSettings().animatePages / prefersReducedMotion",
+        "purpose": "系統要求減少動態時所有補間改成 gsap.set 或直接換頁。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button（繼續看／匯入）",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "栞芥末金按鈕，只用於繼續看與匯入。",
+      "html": "<button class=\"ds-btn-primary\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/></svg>繼續看</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 14px; border: 1px solid transparent; border-radius: 0.5rem; font: 500 14px/1.43 system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, box-shadow 0.15s, transform 0.15s; background: var(--primary); color: var(--primary-foreground); } .ds-btn-primary svg { width: 16px; height: 16px; flex-shrink: 0; } .ds-btn-primary:hover { background: color-mix(in oklch, var(--primary) 90%, transparent); } .ds-btn-primary:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "書櫃內壁色按鈕：示範漫畫、書架抽出資訊列的開始看／繼續看。",
+      "html": "<button class=\"ds-btn-secondary\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><polygon points=\"6 3 20 12 6 21 6 3\"/></svg>開始看</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 14px; border: 1px solid transparent; border-radius: 0.5rem; font: 500 14px/1.43 system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, box-shadow 0.15s, transform 0.15s; background: var(--secondary); color: var(--secondary-foreground); } .ds-btn-secondary svg { width: 16px; height: 16px; flex-shrink: 0; } .ds-btn-secondary:hover { background: color-mix(in oklch, var(--secondary) 80%, transparent); } .ds-btn-secondary:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); } .ds-btn-secondary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Ghost Icon Button",
+      "kind": "button",
+      "refersTo": "button-ghost-icon",
+      "description": "44px 無底色圖示按鈕：設定、⋯ 選單、閱讀器工具列。",
+      "html": "<button class=\"ds-btn-ghost-icon\" aria-label=\"更多動作\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/></svg></button>",
+      "css": ".ds-btn-ghost-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid transparent; border-radius: 0.5rem; background: transparent; color: var(--muted-foreground); cursor: pointer; transition: background-color 0.15s, color 0.15s; } .ds-btn-ghost-icon:hover { background: color-mix(in oklch, var(--muted) 50%, transparent); color: var(--foreground); } .ds-btn-ghost-icon:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); } .ds-btn-ghost-icon:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Sort Toggle（最近看的／名稱）",
+      "kind": "chip",
+      "refersTo": "toggle-sort",
+      "description": "書架排序單選切換，選中鋪 muted 底，高 44px。",
+      "html": "<div class=\"ds-toggle-group\" role=\"group\" aria-label=\"排序\"><button class=\"ds-toggle\" aria-pressed=\"true\">最近看的</button><button class=\"ds-toggle\" aria-pressed=\"false\">名稱</button></div>",
+      "css": ".ds-toggle-group { display: inline-flex; } .ds-toggle { height: 44px; padding: 0 14px; border: 1px solid transparent; border-radius: 0.4rem; background: transparent; color: var(--foreground); font: 500 12.8px/1 system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; cursor: pointer; transition: background-color 0.15s; } .ds-toggle:hover { background: var(--muted); } .ds-toggle[aria-pressed=\"true\"] { background: var(--muted); } .ds-toggle:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); }"
+    },
+    {
+      "name": "Text Input（改名）",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "改名對話框的輸入框：1px 邊線、透明底、0.5rem 圓角、栞色游標。",
+      "html": "<input class=\"ds-input\" type=\"text\" value=\"夜行列車 第2卷\" aria-label=\"名稱\" />",
+      "css": ".ds-input { width: 280px; height: 44px; padding: 4px 10px; border: 1px solid var(--input); border-radius: 0.5rem; background: color-mix(in oklch, var(--input) 30%, transparent); color: var(--foreground); font: 400 16px/1.5 system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; caret-color: var(--primary); outline: none; transition: border-color 0.15s, box-shadow 0.15s; } .ds-input::placeholder { color: var(--muted-foreground); } .ds-input:focus-visible { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); }"
+    },
+    {
+      "name": "Library Header",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "書庫頂列：Archivo 窄體字標、芥末金匯入、設定；沒有底部分頁列。",
+      "html": "<header class=\"ds-lib-header\"><h1 class=\"ds-wordmark\"><span class=\"ds-wordmark-latin\">Mantou</span><span class=\"ds-wordmark-cjk\">饅頭</span></h1><button class=\"ds-lib-import\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>匯入</button><button class=\"ds-lib-icon\" aria-label=\"設定\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/></svg></button></header>",
+      "css": ".ds-lib-header { display: flex; align-items: center; gap: 8px; height: 64px; padding: 0 12px; background: color-mix(in oklch, var(--background) 95%, transparent); backdrop-filter: blur(8px); } .ds-wordmark { display: flex; align-items: baseline; gap: 8px; margin: 0; padding: 0 8px; } .ds-wordmark-latin { font-family: \"Archivo Variable\", system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; font-stretch: 62%; font-size: 26px; font-weight: 780; line-height: 1; letter-spacing: 0.01em; color: var(--foreground); } .ds-wordmark-cjk { font: 500 14px/1 system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; color: var(--muted-foreground); } .ds-lib-import { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 14px; border: 1px solid transparent; border-radius: 0.5rem; font: 500 14px/1.43 system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, box-shadow 0.15s, transform 0.15s; margin-inline-start: auto; background: var(--primary); color: var(--primary-foreground); } .ds-lib-import:hover { background: color-mix(in oklch, var(--primary) 90%, transparent); } .ds-lib-import svg, .ds-lib-icon svg { width: 16px; height: 16px; } .ds-lib-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid transparent; border-radius: 0.5rem; background: transparent; color: var(--foreground); cursor: pointer; } .ds-lib-icon:hover { background: color-mix(in oklch, var(--muted) 50%, transparent); } .ds-lib-import:focus-visible, .ds-lib-icon:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); }"
+    },
+    {
+      "name": "Book Spines on Shelf Rail（書背與層板）",
+      "kind": "custom",
+      "refersTo": "book-spine",
+      "description": "一排書背站在 6px 層板面＋10px 層板緣上；閱讀中露出栞、讀完蓋「完」印、未讀是素書背。",
+      "html": "<div class=\"ds-shelf\"><div class=\"ds-shelf-track\"><button class=\"ds-spine\" style=\"background: oklch(0.5 0.05 85); color: oklch(0.95 0.012 85)\" aria-label=\"饅頭日和 第1卷，閱讀中\"><span class=\"ds-spine-title\">饅頭日和</span><span class=\"ds-spine-num\">1</span><span class=\"ds-shiori\" aria-hidden=\"true\"></span></button><button class=\"ds-spine\" style=\"background: oklch(0.66 0.13 118); color: oklch(0.2 0.015 70)\" aria-label=\"饅頭日和 第2卷，讀完\"><span class=\"ds-spine-title\">饅頭日和</span><span class=\"ds-spine-num\">2</span><span class=\"ds-kan\" aria-hidden=\"true\">完</span></button><button class=\"ds-spine\" style=\"background: oklch(0.42 0.12 280); color: oklch(0.95 0.012 85)\" aria-label=\"饅頭日和 第3卷，未讀\"><span class=\"ds-spine-title\">饅頭日和</span><span class=\"ds-spine-num\">3</span></button></div><div class=\"ds-shelf-board\"></div><div class=\"ds-shelf-lip\"></div></div>",
+      "css": ".ds-shelf { width: 320px; } .ds-shelf-track { display: flex; align-items: flex-end; gap: 3px; padding: 28px 20px 0; } .ds-spine { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 46px; height: 216px; padding: 12px 0 8px; border: 0; border-radius: 3px; cursor: pointer; transition: translate 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-spine:hover { translate: 0 -6px; } .ds-spine:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; } .ds-spine-title { writing-mode: vertical-rl; text-orientation: mixed; max-height: 132px; overflow: hidden; white-space: nowrap; font: 700 15px/1 system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; letter-spacing: 0.06em; } .ds-spine-num { font-family: \"Archivo Variable\", system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; font-stretch: 62%; font-variant-numeric: tabular-nums lining-nums; font-size: 30px; font-weight: 750; line-height: 0.85; } .ds-shiori { position: absolute; top: -12px; left: 9px; width: 7px; height: 20px; border-radius: 2px 2px 0 0; background: var(--primary); box-shadow: 0 0 0 2px var(--background); } .ds-kan { position: absolute; bottom: 54px; left: 50%; transform: translateX(-50%); display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid currentColor; border-radius: 9999px; font: 700 11px/1 system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; } .ds-shelf-board { height: 6px; background: var(--shelf); } .ds-shelf-lip { height: 10px; background: var(--shelf-edge); }"
+    },
+    {
+      "name": "Pulled-out Book（抽出）",
+      "kind": "custom",
+      "refersTo": "book-spine-pulled",
+      "description": "被抽出的書：書背 46px＋封面 144px，上浮 8px 帶抽出陰影；真實元件以 GSAP 補間寬度。",
+      "html": "<div class=\"ds-pull-stage\"><button class=\"ds-pulled\" aria-pressed=\"true\" aria-label=\"夜行列車 第2卷，再點一下開始看\"><span class=\"ds-pulled-spine\"><span class=\"ds-pulled-title\">夜行列車</span><span class=\"ds-pulled-num\">2</span></span><span class=\"ds-pulled-cover\"><span class=\"ds-pulled-cover-title\">夜行列車</span><span class=\"ds-pulled-cover-num\">2</span></span></button></div>",
+      "css": ".ds-pull-stage { display: flex; align-items: flex-end; height: 252px; padding: 0 20px; border-bottom: 16px solid var(--shelf-edge); box-shadow: inset 0 -6px 0 var(--shelf); } .ds-pulled { display: flex; width: 190px; height: 216px; padding: 0; border: 0; border-radius: 3px; background: none; cursor: pointer; translate: 0 -8px; box-shadow: 0 18px 40px -18px rgb(0 0 0 / 0.7); transition: translate 0.5s cubic-bezier(0.16, 1, 0.3, 1); } .ds-pulled:focus-visible { outline: 2px solid var(--ring); outline-offset: 4px; } .ds-pulled-spine { display: flex; flex-direction: column; align-items: center; justify-content: space-between; width: 46px; flex-shrink: 0; padding: 12px 0 8px; border-radius: 3px; background: oklch(0.42 0.12 290); color: oklch(0.95 0.012 85); } .ds-pulled-title { writing-mode: vertical-rl; font: 700 15px/1 system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; letter-spacing: 0.06em; } .ds-pulled-num { font-family: \"Archivo Variable\", system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; font-stretch: 62%; font-size: 30px; font-weight: 750; line-height: 0.85; } .ds-pulled-cover { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: 144px; padding: 14px 12px; border-radius: 0 3px 3px 0; background: oklch(0.45 0.16 290); color: #fff; box-shadow: inset 1px 0 0 rgb(0 0 0 / 0.4); } .ds-pulled-cover-title { font: 700 15px/1 system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; } .ds-pulled-cover-num { font-family: \"Archivo Variable\", system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; font-stretch: 62%; font-size: 48px; font-weight: 750; line-height: 1; }"
+    },
+    {
+      "name": "Now Reading（正在看・還有 N 頁）",
+      "kind": "custom",
+      "refersTo": "button-primary-lg",
+      "description": "正在看區的資訊欄：作品名、卷名、還有 N 頁（Archivo 44px）、補充行、48px 繼續看。",
+      "html": "<div class=\"ds-now\"><h2 class=\"ds-now-title\">饅頭日和</h2><p class=\"ds-now-vol\">饅頭日和 第1卷</p><p class=\"ds-now-left\"><span class=\"ds-now-unit\">還有</span><span class=\"ds-now-num\">8</span><span class=\"ds-now-unit\">頁</span></p><p class=\"ds-now-caption\">看到第 4 頁，共 12 頁</p><button class=\"ds-now-cta\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/></svg>繼續看</button></div>",
+      "css": ".ds-now { width: 240px; font-family: system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; color: var(--foreground); } .ds-now-title { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.375; } .ds-now-vol { margin: 2px 0 0; color: var(--muted-foreground); } .ds-now-left { display: flex; align-items: baseline; gap: 6px; margin: 16px 0 0; } .ds-now-unit { font-size: 14px; color: var(--muted-foreground); } .ds-now-num { font-family: \"Archivo Variable\", system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; font-stretch: 62%; font-variant-numeric: tabular-nums lining-nums; font-size: 44px; font-weight: 750; line-height: 1; } .ds-now-caption { margin: 4px 0 0; font-size: 12px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; } .ds-now-cta { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; padding: 0 14px; border: 1px solid transparent; border-radius: 0.5rem; font: 500 14px/1.43 system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, box-shadow 0.15s, transform 0.15s; width: 100%; height: 48px; margin-top: 16px; padding: 0 20px; gap: 8px; font-size: 16px; background: var(--primary); color: var(--primary-foreground); } .ds-now-cta svg { width: 16px; height: 16px; } .ds-now-cta:hover { background: color-mix(in oklch, var(--primary) 90%, transparent); } .ds-now-cta:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); } .ds-now-cta:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Reader Chrome（書背色細線＋頁碼滑桿，右往左）",
+      "kind": "nav",
+      "refersTo": "reader-toolbar",
+      "description": "閱讀器上下工具列：頂端 3px 書背色條隨工具列收起；右往左時頁碼列鏡像、滑桿反向，目前頁碼用栞墨。",
+      "html": "<div class=\"ds-reader\"><header class=\"ds-reader-top\"><div class=\"ds-reader-strip\" style=\"background: oklch(0.5 0.05 85)\"></div><div class=\"ds-reader-bar\"><button class=\"ds-reader-icon\" aria-label=\"回書架\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/></svg></button><p class=\"ds-reader-title\">饅頭日和 第1卷</p><button class=\"ds-reader-icon\" aria-label=\"全螢幕\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 3H5a2 2 0 0 0-2 2v3\"/><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"/><path d=\"M3 16v3a2 2 0 0 0 2 2h3\"/><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"/></svg></button><button class=\"ds-reader-icon\" aria-label=\"閱讀設定\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><line x1=\"21\" x2=\"14\" y1=\"4\" y2=\"4\"/><line x1=\"10\" x2=\"3\" y1=\"4\" y2=\"4\"/><line x1=\"21\" x2=\"12\" y1=\"12\" y2=\"12\"/><line x1=\"8\" x2=\"3\" y1=\"12\" y2=\"12\"/><line x1=\"21\" x2=\"16\" y1=\"20\" y2=\"20\"/><line x1=\"12\" x2=\"3\" y1=\"20\" y2=\"20\"/><line x1=\"14\" x2=\"14\" y1=\"2\" y2=\"6\"/><line x1=\"8\" x2=\"8\" y1=\"10\" y2=\"14\"/><line x1=\"16\" x2=\"16\" y1=\"18\" y2=\"22\"/></svg></button></div></header><div class=\"ds-reader-page\"></div><footer class=\"ds-reader-foot\"><span class=\"ds-folio ds-folio-total\">12</span><div class=\"ds-slider\" role=\"slider\" aria-valuemin=\"1\" aria-valuemax=\"12\" aria-valuenow=\"4\" aria-label=\"頁碼，第 4 頁，共 12 頁\" tabindex=\"0\"><span class=\"ds-slider-range\"></span><span class=\"ds-slider-thumb\"></span></div><span class=\"ds-folio ds-folio-current\">4</span></footer></div>",
+      "css": ".ds-reader { width: 360px; background: var(--page); color: var(--foreground); font-family: system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; } .ds-reader-top, .ds-reader-foot { background: color-mix(in oklch, var(--background) 92%, transparent); backdrop-filter: blur(8px); } .ds-reader-strip { height: 3px; } .ds-reader-bar { display: flex; align-items: center; gap: 4px; height: 56px; padding: 0 8px; } .ds-reader-title { flex: 1; min-width: 0; margin: 0; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; } .ds-reader-icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid transparent; border-radius: 0.5rem; background: transparent; color: var(--foreground); cursor: pointer; } .ds-reader-icon:hover { background: color-mix(in oklch, var(--muted) 50%, transparent); } .ds-reader-icon:focus-visible { outline: none; border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); } .ds-reader-page { height: 120px; } .ds-reader-foot { display: flex; align-items: center; gap: 16px; height: 64px; padding: 0 20px; } .ds-folio { width: 40px; text-align: center; font-family: \"Archivo Variable\", system-ui, \"Noto Sans TC\", \"PingFang TC\", \"Microsoft JhengHei\", sans-serif; font-stretch: 62%; font-variant-numeric: tabular-nums lining-nums; font-size: 20px; line-height: 1.4; } .ds-folio-current { font-weight: 700; color: var(--primary-ink); } .ds-folio-total { font-weight: 600; color: var(--muted-foreground); } .ds-slider { position: relative; flex: 1; height: 6px; border-radius: 9999px; background: var(--muted); outline: none; } .ds-slider-range { position: absolute; top: 0; bottom: 0; right: 0; width: 27%; border-radius: 9999px; background: var(--primary-ink); } .ds-slider-thumb { position: absolute; top: 50%; right: 27%; width: 20px; height: 20px; border: 3px solid var(--primary-ink); border-radius: 9999px; background: var(--background); transform: translate(50%, -50%); box-sizing: border-box; transition: box-shadow 0.15s; } .ds-slider:hover .ds-slider-thumb, .ds-slider:focus-visible .ds-slider-thumb { box-shadow: 0 0 0 3px color-mix(in oklch, var(--ring) 50%, transparent); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "單行本書背書架（The Tankōbon Spine Shelf）",
+    "overview": "書庫是暗室裡的一整面書櫃。每部作品是一排單行本書背，書名直排、卷數用窄體大數字直立排開；正在看的那本被「抽出半本」，書背連著封面露出來，旁邊寫著還有幾頁。點一下書背，它就沿著書架滑出、展開成封面；再點一下就開書。進了閱讀器，書櫃整個退場，只剩漫畫頁，和工具列頂端一條這本書的書背色細線。\n\n材質是平塗印刷：沒有漸層、沒有發光、沒有木紋，層板只是兩條純色色帶。畫面上唯一的大面積彩色是書背，而書背色取自每本書自己的封面，再壓成印刷彩度；App 自己只擁有一種顏色，就是書籤「栞」的芥末金，而且只准出現在四個地方。深色「暗室書櫃」（近黑暖灰底、骨白字）是預設主題；淺色是米白紙底，結構與規則完全相同。讀書狀態用形狀說，不用顏色或文字標籤：素書背是未讀，頂端露出一張栞是閱讀中，蓋了「完」印是讀完。\n\n整體安靜、密度低、為單手直式手機而排。動作只有兩個招牌：「抽出」與「3D 翻頁」，都用 GSAP 做、都跟著手或點擊走，系統要求減少動態時一律改成直接到位。這個世界來自 direction contract（`.impeccable/surfaces/src-views-libraryview-vue.md`），FORM 為使用者選定的「單行本書背書架」，seed key `5cdd9f4d` 出自 concept-roll API 輸出（source: api，已驗證）。明確拒絕的類別預設：同尺寸封面格子加底部分頁列。",
+    "keyCharacteristics": [
+      "書庫＝一排排書背站在層板上，卷數用 Archivo 窄寬 62% 的大數字。",
+      "書背色由封面推導，是唯一的大面積彩色；UI 表面全是暖灰中性色。",
+      "栞芥末金只用在繼續看、匯入、目前頁碼、栞書籤。",
+      "狀態用形狀：栞＝閱讀中、「完」印＝讀完、素書背＝未讀。",
+      "進度寫「還有 N 頁」，從不寫百分比。",
+      "只有「被抽出的書」會上浮並帶陰影，其餘一律平貼。",
+      "閱讀時介面退場；工具列連同書背色條一起收起。"
+    ],
+    "rules": [
+      {
+        "name": "The 栞 Reservation Rule",
+        "body": "`--primary`（與它的線條版 `--primary-ink`）只准出現在四件事上：繼續看、匯入、閱讀器目前頁碼（含頁碼滑桿）、栞書籤。其他按鈕、開關、標籤、連結、圖示一律不用；書架抽出資訊列裡的「繼續看／開始看」就是次要按鈕，不是芥末金。焦點環、文字游標、選取反白是互動當下才出現的系統回饋，沿用同色相，不算在四件事之外。",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-on-Paper Rule",
+        "body": "栞色一旦當文字或線條，就改用 `--primary-ink`：淺色紙底是 oklch(0.55 0.12 75)，深色底等於 `--primary`。`--primary` 本身只當面積色（按鈕底、栞）。",
+        "section": "colors"
+      },
+      {
+        "name": "The Spine Never Wears Mustard Rule",
+        "body": "書背色一律經過 `spineColor()`；色相 55–100° 的封面，書背 C ≤ 0.05、L ≤ 0.55。不要手動挑書背色，也不要繞過這個夾限。",
+        "section": "colors"
+      },
+      {
+        "name": "The One Large Color Rule",
+        "body": "大面積彩色只屬於書背與封面圖本身。介面表面、面板、層板全是暖灰中性色。",
+        "section": "colors"
+      },
+      {
+        "name": "The Numerals Stand Tall Rule",
+        "body": "要被一眼看到的數字（卷數、還有幾頁、目前頁碼、字標）一律用 `.font-numeral`：Archivo Variable、`font-stretch: 62%`、`tabular-nums lining-nums`。句子裡的數字（共 12 頁、3 本）留在內文黑體並加 `tabular-nums`。",
+        "section": "typography"
+      },
+      {
+        "name": "The Vertical Spine Rule",
+        "body": "書背書名一律直排（`writing-mode: vertical-rl`）粗黑體，不把橫排文字旋轉 90° 充數。",
+        "section": "typography"
+      },
+      {
+        "name": "The Lift Means Pulled Rule",
+        "body": "只有「被抽出的書」可以上浮加陰影。卡片、按鈕、書架列、資訊列一律不加陰影。",
+        "section": "elevation"
+      },
+      {
+        "name": "The Print Not Plastic Rule",
+        "body": "書本本身（書背、封面、栞、層板）的圓角不超過 4px；0.5rem 以上的圓角只屬於介面控制項。",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do 把 `--primary` 留給繼續看、匯入、目前頁碼、栞這四件事；當文字或線條時改用 `--primary-ink`（淺色 oklch(0.55 0.12 75)，深色等於 `--primary`）。",
+      "Do 書背色一律走 `spineColor()`：OKLCH 夾在 L 0.36–0.74、C ≤ 0.13，色相 55–100° 再壓到 C ≤ 0.05、L ≤ 0.55。",
+      "Do 用形狀表達讀書狀態：栞（7×20px，外圍 2px `--background` 切口）＝閱讀中、24px「完」印＝讀完、素書背＝未讀。",
+      "Do 進度寫成「還有 N 頁」，N 用 Archivo 窄寬大數字。",
+      "Do 層板一律是 6px `--shelf` 板面在上、10px `--shelf-edge` 板緣在前。",
+      "Do 抽出用 GSAP 寬度補間 46px → 190px（0.55s `expo.out`，收回 0.35s `power3.out`），抽出的書上浮 8px 並帶抽出陰影，與正在看那本相同。",
+      "Do 觸控目標至少 44px：按鈕預設 `h-11`、圖示按鈕 `size-11`、切換拉到 `h-11`。",
+      "Do 右往左閱讀時翻頁以右緣為軸、滑桿 inverted、頁碼列左右鏡像。",
+      "Do 所有動畫都檢查 `useSettings().animatePages` 或 `prefersReducedMotion`，減少動態時直接到位；GSAP 在 `onMounted` 之後建立、卸載時 kill。"
+    ],
+    "donts": [
+      "Don't 在標題上方疊小字 eyebrow／kicker；「書架」只是和排序切換同列的區塊名稱，不是標題前綴。",
+      "Don't 用漸層、發光、木紋或紙紋材質；一切都是平塗印刷色。",
+      "Don't 做同尺寸封面格子或底部分頁列；作品永遠是站在層板上的一排書背。",
+      "Don't 用百分比或進度條表示閱讀進度。",
+      "Don't 用彩色徽章或「閱讀中」這類文字標籤表示書的狀態。",
+      "Don't 把芥末金用在開關、次要按鈕、連結、標籤或裝飾上，也不要讓書背色落進高彩度的黃赭色相。",
+      "Don't 讓任何介面在閱讀時常駐；書背色細線也跟著工具列收起。",
+      "Don't 給書背、層板、按鈕或資訊列加陰影；陰影只屬於被抽出的書和浮層。"
+    ]
+  }
+}

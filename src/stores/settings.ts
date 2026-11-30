@@ -35,7 +35,7 @@ export const useSettings = defineStore('settings', () => {
 
   watchEffect(() => {
     document.documentElement.classList.toggle('dark', isDark.value)
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark.value ? '#0e0e10' : '#f3f1ec')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark.value ? '#100e0c' : '#f5f3ef')
   })
 
   return { settings, isDark, animatePages, prefersReducedMotion }
