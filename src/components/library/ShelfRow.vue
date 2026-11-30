@@ -10,6 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { useShelfDrag } from '@/composables/useShelfDrag'
 import { isFinished, pagesLeft, type Book, type ShelfSeries } from '@/storage/library'
 import BookSpine from './BookSpine.vue'
 
@@ -39,6 +40,15 @@ function actionLabel(book: Book): string {
   return isFinished(book) ? '從頭再看' : '繼續看'
 }
 
+// 拖曳：整排是放下的目標；按住作品名可以把整部拖到別排
+const { drag, press } = useShelfDrag()
+const dropActive = computed(() => drag.overSeriesId === props.shelf.series.id)
+const liftedWhole = computed(() => drag.lifted?.kind === 'series' && drag.lifted.seriesId === props.shelf.series.id)
+function onTitlePress(event: PointerEvent) {
+  const { series, books } = props.shelf
+  press(event, { kind: 'series', seriesId: series.id, label: series.title }, { pillText: `${series.title}・${books.length} 本` })
+}
+
 // 抽出的書背捲進畫面裡
 watch(activeBook, async (book) => {
   if (!book) return
@@ -49,10 +59,24 @@ watch(activeBook, async (book) => {
 </script>
 
 <template>
-  <section class="group/shelf min-w-0" :aria-label="shelf.series.title">
+  <section
+    class="group/shelf min-w-0 rounded-[0.7rem] transition-colors duration-200"
+    :class="dropActive ? 'bg-accent' : ''"
+    :aria-label="shelf.series.title"
+    :data-drop-series="shelf.series.id"
+  >
     <header class="flex items-center gap-3 px-5 sm:px-8">
-      <h3 class="min-w-0 truncate text-[17px] font-semibold tracking-wide">{{ shelf.series.title }}</h3>
-      <span class="shrink-0 text-sm text-muted-foreground tabular">{{ shelf.books.length }} 本</span>
+      <h3
+        class="min-w-0 cursor-grab truncate text-[17px] font-semibold tracking-wide select-none [-webkit-touch-callout:none]"
+        title="按住拖到別排，整部合併過去"
+        @pointerdown="onTitlePress"
+      >
+        {{ shelf.series.title }}
+      </h3>
+      <span v-if="dropActive" class="shrink-0 text-sm font-medium" aria-live="polite">
+        放開就{{ drag.payload?.kind === 'series' ? '合併' : '移' }}到這裡
+      </span>
+      <span v-else class="shrink-0 text-sm text-muted-foreground tabular">{{ shelf.books.length }} 本</span>
       <DropdownMenu>
         <DropdownMenuTrigger as-child>
           <Button variant="ghost" size="icon" class="ms-auto text-muted-foreground" :aria-label="`${shelf.series.title} 的更多動作`">
@@ -72,7 +96,8 @@ watch(activeBook, async (book) => {
     <div class="relative mt-1">
       <div
         ref="track"
-        class="scrollbar-none flex items-end overflow-x-auto px-5 pt-7 pb-0 sm:px-8"
+        class="scrollbar-none flex items-end overflow-x-auto px-5 pt-7 pb-0 transition-opacity duration-300 sm:px-8"
+        :class="liftedWhole ? 'opacity-20' : ''"
         role="list"
       >
         <div v-for="(book, index) in shelf.books" :key="book.id" role="listitem" :data-book="book.id">
@@ -85,6 +110,12 @@ watch(activeBook, async (book) => {
             @open="emit('open', book)"
           />
         </div>
+        <!-- 拖過來時，排尾空出一本的位置（跟空書架一樣的虛線書背） -->
+        <span
+          v-if="dropActive"
+          class="h-[216px] w-[46px] shrink-0 rounded-[3px] border-2 border-dashed border-foreground/35"
+          aria-hidden="true"
+        />
         <span class="w-5 shrink-0 sm:w-8" aria-hidden="true" />
       </div>
       <!-- 層板：上面一條板面，前面一條板緣 -->

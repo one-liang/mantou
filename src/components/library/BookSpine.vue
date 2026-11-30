@@ -3,6 +3,7 @@
 import gsap from 'gsap'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useObjectUrl } from '@/composables/useObjectUrl'
+import { useShelfDrag } from '@/composables/useShelfDrag'
 import { spineColor } from '@/lib/color'
 import { volumeNumber } from '@/lib/naming'
 import { isFinished, type Book } from '@/storage/library'
@@ -56,21 +57,32 @@ function onClick() {
   if (props.active) emit('open')
   else emit('select')
 }
+
+// 按住書背拖到別排：這本移過去
+const spine = ref<HTMLElement>()
+const { drag, press } = useShelfDrag()
+const lifted = computed(() => drag.lifted?.kind === 'book' && drag.lifted.bookId === props.book.id)
+function onPress(event: PointerEvent) {
+  if (!spine.value) return
+  press(event, { kind: 'book', bookId: props.book.id, seriesId: props.book.seriesId, label: props.book.title }, { clone: spine.value })
+}
 </script>
 
 <template>
   <button
     ref="root"
     type="button"
-    class="group relative me-[3px] flex h-[216px] shrink-0 items-stretch rounded-[3px] text-left transition-[translate] duration-500 ease-(--ease-out-expo) focus-visible:outline-offset-4 motion-reduce:transition-none"
-    :class="active ? '-translate-y-2 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.7)]' : ''"
+    class="group relative me-[3px] flex h-[216px] shrink-0 items-stretch rounded-[3px] text-left transition-[translate,opacity] duration-500 ease-(--ease-out-expo) select-none [-webkit-touch-callout:none] focus-visible:outline-offset-4 motion-reduce:transition-none"
+    :class="[active ? '-translate-y-2 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.7)]' : '', lifted ? 'opacity-20' : '']"
     :style="{ width: `${active ? SPINE + COVER : SPINE}px` }"
     :aria-pressed="active"
     :aria-label="`${book.title}，${active ? '再點一下開始看' : '點一下抽出'}`"
     @click="onClick"
+    @pointerdown="onPress"
   >
     <!-- 書背 -->
     <span
+      ref="spine"
       class="relative z-10 flex h-full shrink-0 flex-col items-center justify-between rounded-[3px] pt-3 pb-2 transition-[translate] duration-300 ease-(--ease-out-expo)"
       :class="active ? '' : 'group-hover:-translate-y-1.5'"
       :style="{ width: `${SPINE}px`, background: colors.background, color: colors.foreground }"
