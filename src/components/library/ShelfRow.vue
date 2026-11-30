@@ -1,6 +1,6 @@
 <script setup lang="ts">
 // 一部作品 = 書架上的一排書背
-import { EllipsisIcon, PencilIcon, PlayIcon, Trash2Icon } from '@lucide/vue'
+import { CombineIcon, EllipsisIcon, FolderInputIcon, PencilIcon, PlayIcon, Trash2Icon } from '@lucide/vue'
 import { computed, nextTick, ref, watch } from 'vue'
 import { Button } from '@/components/ui/button'
 import {
@@ -13,13 +13,15 @@ import {
 import { isFinished, pagesLeft, type Book, type ShelfSeries } from '@/storage/library'
 import BookSpine from './BookSpine.vue'
 
-const props = defineProps<{ shelf: ShelfSeries; activeBookId: string | null }>()
+const props = defineProps<{ shelf: ShelfSeries; activeBookId: string | null; canMerge: boolean }>()
 const emit = defineEmits<{
   select: [bookId: string | null]
   open: [book: Book]
   renameBook: [book: Book]
+  moveBook: [book: Book]
   deleteBook: [book: Book]
   renameSeries: [shelf: ShelfSeries]
+  mergeSeries: [shelf: ShelfSeries]
   deleteSeries: [shelf: ShelfSeries]
 }>()
 
@@ -59,6 +61,7 @@ watch(activeBook, async (book) => {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem @select="emit('renameSeries', shelf)"><PencilIcon />改作品名</DropdownMenuItem>
+          <DropdownMenuItem v-if="canMerge" @select="emit('mergeSeries', shelf)"><CombineIcon />併入其他作品</DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" @select="emit('deleteSeries', shelf)"><Trash2Icon />刪除整部作品</DropdownMenuItem>
         </DropdownMenuContent>
@@ -107,6 +110,7 @@ watch(activeBook, async (book) => {
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuItem @select="emit('renameBook', activeBook)"><PencilIcon />改書名</DropdownMenuItem>
+          <DropdownMenuItem @select="emit('moveBook', activeBook)"><FolderInputIcon />移到其他作品</DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem variant="destructive" @select="emit('deleteBook', activeBook)"><Trash2Icon />刪除這本</DropdownMenuItem>
         </DropdownMenuContent>

@@ -1,13 +1,16 @@
 <script setup lang="ts">
-// 匯入面板：選檔案、選資料夾（電腦）、載入示範漫畫
+// 匯入面板：選檔案、選資料夾（電腦）、載入示範漫畫；看不出作品名時問要放哪部
 import { FileArchiveIcon, FolderOpenIcon, SparklesIcon } from '@lucide/vue'
 import { useMediaQuery } from '@vueuse/core'
-import { ref } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
 import { useImporter } from '@/composables/useImporter'
+import SeriesPicker, { type SeriesOption } from './SeriesPicker.vue'
 
 const open = defineModel<boolean>('open', { required: true })
-const { busy, progress, importFiles, importDemo } = useImporter()
+defineProps<{ options: SeriesOption[] }>()
+const { busy, progress, pending, importFiles, confirmPending, cancelPending, importDemo } = useImporter()
 // 手機瀏覽器選資料夾的支援很差，只在有滑鼠的裝置顯示
 const canPickFolder = useMediaQuery('(pointer: fine)')
 
@@ -19,6 +22,28 @@ async function onPicked(event: Event) {
   const files = input.files ? [...input.files] : []
   input.value = ''
   await importFiles(files)
+  if (!pending.value) open.value = false
+}
+
+// 看不出作品名的書
+const seriesName = ref('')
+const unknownTitles = computed(() => pending.value?.books.filter((b) => b.seriesTitle === null).map((b) => b.title) ?? [])
+const unknownList = computed(() => {
+  const list = unknownTitles.value
+  return list.length > 4 ? `${list.slice(0, 4).join('、')} 等 ${list.length} 本` : list.join('、')
+})
+watch(pending, (plan) => {
+  if (!plan) return
+  seriesName.value = ''
+  open.value = true // 拖進書庫的檔案也會走到這裡
+})
+watch(open, (isOpen) => {
+  if (!isOpen && pending.value) cancelPending()
+})
+async function onConfirmSeries() {
+  const title = seriesName.value.trim()
+  if (!title) return
+  await confirmPending(title)
   open.value = false
 }
 
@@ -51,13 +76,23 @@ async function onDemo() {
         <p v-else class="mt-1 text-sm text-muted-foreground">正在整理檔案</p>
       </div>
 
+      <form v-else-if="pending" class="flex min-h-0 flex-col px-3" @submit.prevent="onConfirmSeries">
+        <p class="font-medium">這 {{ unknownTitles.length }} 本要放進哪部作品？</p>
+        <p class="mt-1 mb-4 text-sm text-muted-foreground">從檔名看不出作品名：{{ unknownList }}</p>
+        <SeriesPicker v-model="seriesName" :options="options" />
+        <div class="mt-4 flex justify-end gap-2">
+          <Button type="button" variant="ghost" @click="open = false">取消</Button>
+          <Button type="submit" :disabled="!seriesName.trim()">匯入 {{ pending.books.length }} 本</Button>
+        </div>
+      </form>
+
       <ul v-else class="flex flex-col">
         <li>
           <button type="button" class="flex w-full items-center gap-4 rounded-xl px-3 py-3.5 text-left hover:bg-accent" @click="fileInput?.click()">
             <span class="grid size-11 shrink-0 place-items-center rounded-lg bg-primary text-primary-foreground"><FileArchiveIcon class="size-5" /></span>
             <span>
               <span class="block font-medium">選擇檔案</span>
-              <span class="block text-sm text-muted-foreground">ZIP、CBZ，或一次選多張圖片</span>
+              <span class="block text-sm text-muted-foreground">ZIP、CBZ 可以一次選好幾個；也可以選多張圖片</span>
             </span>
           </button>
         </li>
@@ -66,7 +101,7 @@ async function onDemo() {
             <span class="grid size-11 shrink-0 place-items-center rounded-lg bg-secondary"><FolderOpenIcon class="size-5" /></span>
             <span>
               <span class="block font-medium">選擇資料夾</span>
-              <span class="block text-sm text-muted-foreground">「作品／第01卷／001.jpg」這種結構會自動分好</span>
+              <span class="block text-sm text-muted-foreground">選整部作品的資料夾，裡面每卷一個資料夾，就會一次匯入整部</span>
             </span>
           </button>
         </li>
