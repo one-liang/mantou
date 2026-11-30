@@ -62,7 +62,8 @@ function onClick() {
   <button
     ref="root"
     type="button"
-    class="group relative me-[3px] flex h-[216px] shrink-0 items-stretch rounded-[3px] text-left focus-visible:outline-offset-4"
+    class="group relative me-[3px] flex h-[216px] shrink-0 items-stretch rounded-[3px] text-left transition-[translate] duration-500 ease-(--ease-out-expo) focus-visible:outline-offset-4 motion-reduce:transition-none"
+    :class="active ? '-translate-y-2 shadow-[0_18px_40px_-18px_rgb(0_0_0/0.7)]' : ''"
     :style="{ width: `${active ? SPINE + COVER : SPINE}px` }"
     :aria-pressed="active"
     :aria-label="`${book.title}，${active ? '再點一下開始看' : '點一下抽出'}`"
@@ -88,7 +89,7 @@ function onClick() {
       <!-- 閱讀中：頂端露出一張栞 -->
       <span
         v-if="reading"
-        class="absolute -top-3 left-[9px] h-5 w-[7px] rounded-t-[2px] bg-primary"
+        class="absolute -top-3 left-[9px] h-5 w-[7px] rounded-t-[2px] bg-primary ring-2 ring-background"
         :style="{ transform: `translateY(${-Math.min(6, bookmarkOffset / 20)}px)` }"
         aria-label="閱讀中"
       />

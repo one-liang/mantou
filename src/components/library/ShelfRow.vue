@@ -69,7 +69,7 @@ watch(activeBook, async (book) => {
     <div class="relative mt-1">
       <div
         ref="track"
-        class="scrollbar-none flex items-end overflow-x-auto px-5 pt-5 pb-0 sm:px-8"
+        class="scrollbar-none flex items-end overflow-x-auto px-5 pt-7 pb-0 sm:px-8"
         role="list"
       >
         <div v-for="(book, index) in shelf.books" :key="book.id" role="listitem" :data-book="book.id">
@@ -84,6 +84,8 @@ watch(activeBook, async (book) => {
         </div>
         <span class="w-5 shrink-0 sm:w-8" aria-hidden="true" />
       </div>
+      <!-- 層板：上面一條板面，前面一條板緣 -->
+      <div class="h-1.5 bg-shelf" aria-hidden="true" />
       <div class="h-2.5 bg-shelf-edge" aria-hidden="true" />
     </div>
 

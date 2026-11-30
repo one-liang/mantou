@@ -114,10 +114,11 @@ const { isOverDropZone } = useDropZone(dropZone, { onDrop: (files) => importFile
         <!-- 空書架 -->
         <section v-if="empty" class="flex flex-col items-start px-5 pt-10 sm:px-8 sm:pt-16">
           <div class="relative h-[176px] w-full max-w-md" aria-hidden="true">
-            <span class="absolute bottom-2.5 left-6 h-[150px] w-[34px] rounded-[3px] border border-dashed border-shelf-edge" />
-            <span class="absolute bottom-2.5 left-[66px] h-[132px] w-[30px] rounded-[3px] border border-dashed border-shelf-edge" />
-            <span class="absolute bottom-2.5 left-[102px] h-[160px] w-[38px] rounded-[3px] border border-dashed border-shelf-edge" />
-            <span class="absolute bottom-[154px] left-[115px] h-6 w-[7px] rounded-t-[2px] bg-primary" />
+            <span class="absolute bottom-4 left-6 h-[150px] w-[34px] rounded-[3px] border border-dashed border-shelf-edge" />
+            <span class="absolute bottom-4 left-[66px] h-[132px] w-[30px] rounded-[3px] border border-dashed border-shelf-edge" />
+            <span class="absolute bottom-4 left-[102px] h-[160px] w-[38px] rounded-[3px] border border-dashed border-shelf-edge" />
+            <span class="absolute bottom-[160px] left-[115px] h-6 w-[7px] rounded-t-[2px] bg-primary" />
+            <span class="absolute inset-x-0 bottom-2.5 h-1.5 bg-shelf" />
             <span class="absolute inset-x-0 bottom-0 h-2.5 bg-shelf-edge" />
           </div>
           <h2 class="mt-8 text-2xl font-bold">書架還是空的</h2>
@@ -136,8 +137,8 @@ const { isOverDropZone } = useDropZone(dropZone, { onDrop: (files) => importFile
           <div class="mt-10 flex items-center gap-3 px-5 sm:mt-14 sm:px-8">
             <h2 class="text-sm font-medium text-muted-foreground">書架</h2>
             <ToggleGroup v-model="store.settings.librarySort" type="single" size="sm" class="ms-auto" aria-label="排序">
-              <ToggleGroupItem value="recent" class="h-9 px-3">最近看的</ToggleGroupItem>
-              <ToggleGroupItem value="title" class="h-9 px-3">名稱</ToggleGroupItem>
+              <ToggleGroupItem value="recent" class="h-11 px-3.5">最近看的</ToggleGroupItem>
+              <ToggleGroupItem value="title" class="h-11 px-3.5">名稱</ToggleGroupItem>
             </ToggleGroup>
           </div>
 
@@ -161,7 +162,7 @@ const { isOverDropZone } = useDropZone(dropZone, { onDrop: (files) => importFile
 
     <div
       v-if="isOverDropZone"
-      class="pointer-events-none fixed inset-3 z-50 grid place-items-center rounded-2xl border-2 border-dashed border-primary bg-background/85"
+      class="pointer-events-none fixed inset-3 z-50 grid place-items-center rounded-2xl border-2 border-dashed border-primary-ink bg-background/85"
     >
       <p class="text-lg font-medium">放開就匯入</p>
     </div>
