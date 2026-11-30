@@ -15,6 +15,7 @@ import SettingsSheet from '@/components/SettingsSheet.vue'
 import { Button } from '@/components/ui/button'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useImporter } from '@/composables/useImporter'
+import { useShelfDrag, type ShelfDragPayload } from '@/composables/useShelfDrag'
 import { useObservable } from '@/composables/useObservable'
 import { filesFromDrop } from '@/lib/drop'
 import { naturalCompare } from '@/lib/naming'
@@ -97,9 +98,21 @@ const moveCopy = computed(() => {
   const sourceId = t?.kind === 'book' ? t.book.seriesId : t?.shelf.series.id
   const options = seriesOptions.value.filter((o) => o.id !== sourceId)
   if (t?.kind === 'series') {
-    return { title: `把「${t.shelf.series.title}」併入哪部作品？`, description: `這 ${t.shelf.books.length} 本會搬過去，閱讀進度不變。`, options, allowNew: false, confirmLabel: '合併' }
+    return {
+      title: `把「${t.shelf.series.title}」併入哪部作品？`,
+      description: `這 ${t.shelf.books.length} 本會搬過去，閱讀進度不變。也可以按住作品名，直接拖到別排。`,
+      options,
+      allowNew: false,
+      confirmLabel: '合併',
+    }
   }
-  return { title: `把「${t?.book.title ?? ''}」移到哪部作品？`, description: '閱讀進度不變。', options, allowNew: true, confirmLabel: '移過去' }
+  return {
+    title: `把「${t?.book.title ?? ''}」移到哪部作品？`,
+    description: '閱讀進度不變。也可以按住書背，直接拖到別排。',
+    options,
+    allowNew: true,
+    confirmLabel: '移過去',
+  }
 })
 async function doMove(seriesTitle: string) {
   const t = moveTarget.value
@@ -128,6 +141,22 @@ const deleteCopy = computed(() => {
   if (t?.kind === 'book') return { title: `刪除「${t.book.title}」？`, description: '這本會從這台裝置刪除，閱讀進度也會一起消失，無法復原。' }
   return { title: '', description: '' }
 })
+
+// 書背或作品名拖到別排放開：移過去／整部合併，toast 可以復原
+useShelfDrag({ onDrop: (payload, targetId) => void dropOnShelf(payload, targetId) })
+async function dropOnShelf(payload: ShelfDragPayload, targetId: string) {
+  const target = shelves.value.find((s) => s.series.id === targetId)
+  const source = shelves.value.find((s) => s.series.id === payload.seriesId)
+  if (!target || !source) return
+  const ids = payload.kind === 'book' ? [payload.bookId] : source.books.map((b) => b.id)
+  const from = source.series.title
+  const to = target.series.title
+  await moveBooks(ids, to)
+  toast.success(payload.kind === 'book' ? `已把「${payload.label}」移到「${to}」` : `已把「${from}」併入「${to}」`, {
+    duration: 6000,
+    action: { label: '復原', onClick: () => void moveBooks(ids, from) },
+  })
+}
 
 // 電腦上可以直接把檔案或好幾個資料夾一起拖進來
 const dropZone = ref<HTMLElement>()

@@ -149,3 +149,10 @@
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
+
+/* 書架拖曳中：整頁不選字、游標變成抓著 */
+.shelf-dragging,
+.shelf-dragging * {
+  cursor: grabbing !important;
+  user-select: none;
+}
