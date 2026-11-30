@@ -36,6 +36,11 @@ const VOLUME_PATTERNS: RegExp[] = [
 
 /** 從「進擊的巨人 第01卷」推出作品名「進擊的巨人」；推不出來就回傳原名 */
 export function guessSeriesTitle(bookTitle: string): string {
+  return inferSeriesTitle(bookTitle) ?? normalizeText(stripExtension(bookTitle))
+}
+
+/** 同上，但書名只有卷號（「第01卷」「v03」「001」）推不出作品名時回傳 null，讓使用者自己選 */
+export function inferSeriesTitle(bookTitle: string): string | null {
   let title = normalizeText(stripExtension(bookTitle))
   // 去掉 [漢化組] (2020) 這類標籤
   title = title.replace(/\[[^\]]*\]|【[^】]*】|\([^)]*\)|（[^）]*）/g, ' ')
@@ -44,7 +49,8 @@ export function guessSeriesTitle(bookTitle: string): string {
   title = title.replace(/[\s_\-–—.]+\d+(?:\.\d+)?$/g, ' ')
   title = title.replace(/[\s_\-–—.:：]+$/g, '').replace(/^[\s_\-–—.:：]+/g, '')
   title = normalizeText(title)
-  return title || normalizeText(stripExtension(bookTitle))
+  if (!title || /^\d+(?:\.\d+)?$/.test(title)) return null
+  return title
 }
 
 /** 作品名比對用的鍵（忽略大小寫、全半形、空白） */

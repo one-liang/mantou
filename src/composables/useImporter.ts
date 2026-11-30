@@ -2,11 +2,13 @@
 import { ref } from 'vue'
 import { toast } from 'vue-sonner'
 import { demoDrafts } from '@/lib/demo'
-import { planImport, type DraftBook } from '@/lib/importer'
+import { planImport, type DraftBook, type ImportPlan, type PickedFile } from '@/lib/importer'
 import { importBooks, type ImportProgress } from '@/storage/library'
 
 const busy = ref(false)
 const progress = ref<ImportProgress | null>(null)
+/** 有書看不出作品名：先停在這裡，等使用者在匯入面板選好作品 */
+const pending = ref<ImportPlan | null>(null)
 
 async function run(drafts: DraftBook[], skipped: string[] = []) {
   if (drafts.length === 0) {
@@ -40,20 +42,39 @@ async function run(drafts: DraftBook[], skipped: string[] = []) {
 }
 
 export function useImporter() {
-  async function importFiles(files: FileList | File[] | null) {
+  async function importFiles(files: FileList | Array<File | PickedFile> | null) {
     if (!files || files.length === 0) return
     busy.value = true
     try {
       const plan = await planImport([...files])
+      if (plan.books.some((b) => b.seriesTitle === null)) {
+        pending.value = plan
+        return
+      }
       return await run(plan.books, plan.skipped)
     } finally {
       busy.value = false
     }
   }
 
+  /** 使用者選好作品後，把看不出作品名的書都放進去再匯入 */
+  function confirmPending(seriesTitle: string) {
+    const plan = pending.value
+    pending.value = null
+    if (!plan) return
+    return run(
+      plan.books.map((b) => (b.seriesTitle === null ? { ...b, seriesTitle } : b)),
+      plan.skipped,
+    )
+  }
+
+  function cancelPending() {
+    pending.value = null
+  }
+
   function importDemo() {
     return run(demoDrafts())
   }
 
-  return { busy, progress, importFiles, importDemo }
+  return { busy, progress, pending, importFiles, confirmPending, cancelPending, importDemo }
 }

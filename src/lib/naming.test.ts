@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { guessSeriesTitle, isImageName, isJunkPath, naturalSortBy, seriesKey, volumeNumber } from './naming'
+import { guessSeriesTitle, inferSeriesTitle, isImageName, isJunkPath, naturalSortBy, seriesKey, volumeNumber } from './naming'
 
 describe('naturalSortBy', () => {
   it('依數字大小排序，不是字典順序', () => {
@@ -24,6 +24,18 @@ describe('guessSeriesTitle', () => {
     ['第01卷', '第01卷'],
   ])('%s → %s', (input, expected) => {
     expect(guessSeriesTitle(input)).toBe(expected)
+  })
+})
+
+describe('inferSeriesTitle', () => {
+  it.each([
+    ['第01卷', null],
+    ['v03', null],
+    ['001', null],
+    ['Vol.2.cbz', null],
+    ['海賊王 105', '海賊王'],
+  ])('%s → %s', (input, expected) => {
+    expect(inferSeriesTitle(input)).toBe(expected)
   })
 })
 
