@@ -36,8 +36,13 @@ export function spineColor(hex: string | undefined): SpineColor {
     return { background: 'oklch(0.36 0.01 70)', foreground: 'oklch(0.94 0.012 85)' }
   }
   const { l, c, h } = hexToOklch(hex)
-  const L = clamp(l, 0.36, 0.74)
-  const C = clamp(c, 0, 0.13)
+  let L = clamp(l, 0.36, 0.74)
+  let C = clamp(c, 0, 0.13)
+  // 黃、赭色系的封面會撞到栞的芥末金：壓成橄欖、牛皮紙那種低彩度的深色
+  if (h >= 55 && h <= 100) {
+    L = Math.min(L, 0.55)
+    C = Math.min(C, 0.05)
+  }
   const light = L > 0.6
   return {
     background: `oklch(${L.toFixed(3)} ${C.toFixed(3)} ${h.toFixed(1)})`,

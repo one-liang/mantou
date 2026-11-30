@@ -42,7 +42,7 @@ async function onDemo() {
           <p class="mt-1 truncate text-sm text-muted-foreground">第 {{ progress.bookIndex + 1 }} / {{ progress.bookCount }} 本：{{ progress.bookTitle }}</p>
           <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-muted">
             <div
-              class="h-full bg-primary transition-[width] duration-300"
+              class="h-full bg-primary-ink transition-[width] duration-300"
               :style="{ width: `${(progress.page / Math.max(1, progress.pageCount)) * 100}%` }"
             />
           </div>

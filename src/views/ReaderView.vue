@@ -211,7 +211,7 @@ function back() {
           class="mx-auto flex h-16 max-w-3xl items-center gap-4 px-5"
           :class="settings.mode === 'paged' && settings.direction === 'rtl' ? 'flex-row-reverse' : ''"
         >
-          <span class="w-10 text-center font-numeral text-xl font-[700] text-primary tabular" aria-hidden="true">{{ page + 1 }}</span>
+          <span class="w-10 text-center font-numeral text-xl font-[700] text-primary-ink tabular" aria-hidden="true">{{ page + 1 }}</span>
           <Slider
             v-model="sliderValue"
             :min="0"

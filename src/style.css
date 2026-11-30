@@ -20,6 +20,7 @@
   --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-ink: var(--primary-ink);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
@@ -48,6 +49,8 @@
   /* 栞（書籤）芥末金：只用在繼續閱讀、匯入、目前頁碼 */
   --primary: oklch(0.8 0.13 82);
   --primary-foreground: oklch(0.22 0.02 70);
+  /* 栞色當文字或線條用時（目前頁碼、滑桿）：紙底上要壓深才看得清楚 */
+  --primary-ink: oklch(0.55 0.12 75);
   --secondary: oklch(0.92 0.008 85);
   --secondary-foreground: oklch(0.21 0.012 70);
   --muted: oklch(0.92 0.008 85);
@@ -77,6 +80,7 @@
   --popover-foreground: oklch(0.93 0.012 85);
   --primary: oklch(0.8 0.13 82);
   --primary-foreground: oklch(0.2 0.02 70);
+  --primary-ink: oklch(0.8 0.13 82);
   --secondary: oklch(0.26 0.008 70);
   --secondary-foreground: oklch(0.93 0.012 85);
   --muted: oklch(0.24 0.007 70);
