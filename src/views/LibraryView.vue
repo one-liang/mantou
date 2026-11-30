@@ -4,9 +4,11 @@ import { PlusIcon, Settings2Icon } from '@lucide/vue'
 import { useDropZone } from '@vueuse/core'
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import { toast } from 'vue-sonner'
 import ConfirmDialog from '@/components/ConfirmDialog.vue'
 import ImportSheet from '@/components/library/ImportSheet.vue'
 import NowReading from '@/components/library/NowReading.vue'
+import SeriesPickerDialog from '@/components/library/SeriesPickerDialog.vue'
 import ShelfRow from '@/components/library/ShelfRow.vue'
 import RenameDialog from '@/components/RenameDialog.vue'
 import SettingsSheet from '@/components/SettingsSheet.vue'
@@ -14,10 +16,12 @@ import { Button } from '@/components/ui/button'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { useImporter } from '@/composables/useImporter'
 import { useObservable } from '@/composables/useObservable'
+import { filesFromDrop } from '@/lib/drop'
 import { naturalCompare } from '@/lib/naming'
 import {
   deleteBook,
   deleteSeries,
+  moveBooks,
   observeLibrary,
   renameBook,
   renameSeries,
@@ -71,7 +75,42 @@ function askDelete(target: NonNullable<typeof deleteTarget.value>) {
 async function doRename(value: string) {
   const t = renameTarget.value
   if (t?.kind === 'book') await renameBook(t.book.id, value)
-  if (t?.kind === 'series') await renameSeries(t.shelf.series.id, value)
+  if (t?.kind === 'series' && (await renameSeries(t.shelf.series.id, value)) === 'merged') {
+    toast.success(`已和「${value}」合併成同一部`)
+  }
+}
+
+// 移到其他作品 / 併入其他作品
+const moveTarget = ref<{ kind: 'book'; book: Book } | { kind: 'series'; shelf: ShelfSeries } | null>(null)
+const moveOpen = ref(false)
+function askMove(target: NonNullable<typeof moveTarget.value>) {
+  moveTarget.value = target
+  moveOpen.value = true
+}
+const seriesOptions = computed(() =>
+  [...shelves.value]
+    .sort((a, b) => naturalCompare(a.series.title, b.series.title))
+    .map((s) => ({ id: s.series.id, title: s.series.title, count: s.books.length })),
+)
+const moveCopy = computed(() => {
+  const t = moveTarget.value
+  const sourceId = t?.kind === 'book' ? t.book.seriesId : t?.shelf.series.id
+  const options = seriesOptions.value.filter((o) => o.id !== sourceId)
+  if (t?.kind === 'series') {
+    return { title: `把「${t.shelf.series.title}」併入哪部作品？`, description: `這 ${t.shelf.books.length} 本會搬過去，閱讀進度不變。`, options, allowNew: false, confirmLabel: '合併' }
+  }
+  return { title: `把「${t?.book.title ?? ''}」移到哪部作品？`, description: '閱讀進度不變。', options, allowNew: true, confirmLabel: '移過去' }
+})
+async function doMove(seriesTitle: string) {
+  const t = moveTarget.value
+  if (t?.kind === 'book') {
+    await moveBooks([t.book.id], seriesTitle)
+    toast.success(`已移到「${seriesTitle}」`)
+  }
+  if (t?.kind === 'series') {
+    await moveBooks(t.shelf.books.map((b) => b.id), seriesTitle)
+    toast.success(`已併入「${seriesTitle}」`)
+  }
 }
 async function doDelete() {
   const t = deleteTarget.value
@@ -90,9 +129,13 @@ const deleteCopy = computed(() => {
   return { title: '', description: '' }
 })
 
-// 電腦上可以直接把檔案拖進來
+// 電腦上可以直接把檔案或好幾個資料夾一起拖進來
 const dropZone = ref<HTMLElement>()
-const { isOverDropZone } = useDropZone(dropZone, { onDrop: (files) => importFiles(files) })
+const { isOverDropZone } = useDropZone(dropZone, {
+  onDrop: (_files, event) => {
+    void filesFromDrop(event.dataTransfer).then(importFiles)
+  },
+})
 </script>
 
 <template>
@@ -150,9 +193,12 @@ const { isOverDropZone } = useDropZone(dropZone, { onDrop: (files) => importFile
               :active-book-id="activeBookId"
               @select="toggleSelect"
               @open="openBook"
+              :can-merge="shelves.length > 1"
               @rename-book="(book) => askRename({ kind: 'book', book })"
+              @move-book="(book) => askMove({ kind: 'book', book })"
               @delete-book="(book) => askDelete({ kind: 'book', book })"
               @rename-series="(s) => askRename({ kind: 'series', shelf: s })"
+              @merge-series="(s) => askMove({ kind: 'series', shelf: s })"
               @delete-series="(s) => askDelete({ kind: 'series', shelf: s })"
             />
           </div>
@@ -167,7 +213,16 @@ const { isOverDropZone } = useDropZone(dropZone, { onDrop: (files) => importFile
       <p class="text-lg font-medium">放開就匯入</p>
     </div>
 
-    <ImportSheet v-model:open="importOpen" />
+    <ImportSheet v-model:open="importOpen" :options="seriesOptions" />
+    <SeriesPickerDialog
+      v-model:open="moveOpen"
+      :title="moveCopy.title"
+      :description="moveCopy.description"
+      :options="moveCopy.options"
+      :allow-new="moveCopy.allowNew"
+      :confirm-label="moveCopy.confirmLabel"
+      @pick="doMove"
+    />
     <SettingsSheet v-model:open="settingsOpen" />
     <RenameDialog
       v-model:open="renameOpen"

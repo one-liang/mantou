@@ -2,7 +2,7 @@
 import { listZipEntries, readZipEntry } from './zip'
 import {
   baseName,
-  guessSeriesTitle,
+  inferSeriesTitle,
   isArchiveName,
   isImageName,
   mimeFromName,
@@ -18,8 +18,15 @@ export interface PageSource {
 
 export interface DraftBook {
   title: string
-  seriesTitle: string
+  /** null = 從檔名和資料夾看不出作品名，匯入前要問使用者 */
+  seriesTitle: string | null
   pages: PageSource[]
+}
+
+/** 拖進來的資料夾裡的檔案：瀏覽器不會幫我們填路徑，要自己帶著 */
+export interface PickedFile {
+  file: File
+  path: string
 }
 
 export interface ImportPlan {
@@ -40,11 +47,11 @@ function dirOf(path: string): string {
 
 /**
  * 依資料夾分組：同一個資料夾裡的圖片 = 一本。
- * 書名 = 資料夾名；作品名 = 上一層資料夾名，沒有上一層就從書名推。
+ * 書名 = 資料夾名；作品名 = 上一層資料夾名，沒有上一層就從書名推，推不出來是 null。
  */
 export function groupIntoBooks(
   items: PathItem[],
-  fallback: { title: string; seriesTitle?: string },
+  fallback: { title: string; seriesTitle?: string | null },
 ): DraftBook[] {
   const groups = new Map<string, PathItem[]>()
   for (const item of items) {
@@ -59,10 +66,13 @@ export function groupIntoBooks(
     const pages = naturalSortBy(groupItems, (i) => i.path).map((i) => i.source)
     const parent = dirOf(dir)
     const title = dir ? normalizeText(baseName(dir)) : fallback.title
-    const seriesTitle = fallback.seriesTitle ?? (parent ? normalizeText(baseName(parent)) : guessSeriesTitle(title))
+    let seriesTitle: string | null = null
+    if (fallback.seriesTitle !== undefined) seriesTitle = fallback.seriesTitle
+    else if (parent) seriesTitle = normalizeText(baseName(parent))
+    else if (dir) seriesTitle = inferSeriesTitle(title)
     books.push({ title, seriesTitle, pages })
   }
-  return naturalSortBy(books, (b) => `${b.seriesTitle}/${b.title}`)
+  return naturalSortBy(books, (b) => `${b.seriesTitle ?? ''}/${b.title}`)
 }
 
 async function planArchive(file: File, relativePath: string): Promise<DraftBook[]> {
@@ -77,13 +87,16 @@ async function planArchive(file: File, relativePath: string): Promise<DraftBook[
   const dirs = new Set(items.map((i) => dirOf(i.path)))
   const parentDir = dirOf(relativePath)
   if (dirs.size <= 1) {
-    // 一個壓縮檔 = 一本
-    const seriesTitle = parentDir ? normalizeText(baseName(parentDir)) : guessSeriesTitle(stem)
+    // 一個壓縮檔 = 一本；檔名看不出作品名就看裡面的資料夾名
+    const innerDir = [...dirs][0] ?? ''
+    const seriesTitle = parentDir
+      ? normalizeText(baseName(parentDir))
+      : (inferSeriesTitle(stem) ?? (innerDir ? inferSeriesTitle(baseName(innerDir)) : null))
     const pages = naturalSortBy(items, (i) => i.path).map((i) => i.source)
     return [{ title: stem, seriesTitle, pages }]
   }
   // 壓縮檔裡有多個資料夾：每個資料夾一本，作品名用壓縮檔名
-  const seriesTitle = parentDir ? normalizeText(baseName(parentDir)) : guessSeriesTitle(stem)
+  const seriesTitle = parentDir ? normalizeText(baseName(parentDir)) : inferSeriesTitle(stem)
   return groupIntoBooks(items, { title: stem, seriesTitle })
 }
 
@@ -93,13 +106,13 @@ function looseTitle(): string {
   return `匯入的圖片 ${now.getMonth() + 1}/${now.getDate()} ${pad(now.getHours())}:${pad(now.getMinutes())}`
 }
 
-export async function planImport(files: File[]): Promise<ImportPlan> {
+export async function planImport(inputs: Array<File | PickedFile>): Promise<ImportPlan> {
   const skipped: string[] = []
   const imageItems: PathItem[] = []
   const books: DraftBook[] = []
 
-  for (const file of files) {
-    const path = file.webkitRelativePath || file.name
+  for (const input of inputs) {
+    const { file, path } = input instanceof File ? { file: input, path: input.webkitRelativePath || input.name } : input
     if (isImageName(path)) {
       imageItems.push({ path, source: { name: file.name, load: async () => file } })
     } else if (isArchiveName(path)) {

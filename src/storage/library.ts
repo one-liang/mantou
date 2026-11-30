@@ -92,9 +92,37 @@ export async function renameBook(bookId: string, title: string): Promise<void> {
   if (clean) await db.books.update(bookId, { title: clean, updatedAt: Date.now() })
 }
 
-export async function renameSeries(seriesId: string, title: string): Promise<void> {
+/** 改作品名；改成跟另一部作品同名時，兩部直接合併成一部 */
+export async function renameSeries(seriesId: string, title: string): Promise<'renamed' | 'merged'> {
   const clean = title.trim()
-  if (clean) await db.series.update(seriesId, { title: clean, key: seriesKey(clean), updatedAt: Date.now() })
+  if (!clean) return 'renamed'
+  const twin = (await db.series.where('key').equals(seriesKey(clean)).toArray()).find((s) => s.id !== seriesId)
+  if (twin) {
+    await moveBooks(await db.books.where('seriesId').equals(seriesId).primaryKeys(), twin.title)
+    return 'merged'
+  }
+  await db.series.update(seriesId, { title: clean, key: seriesKey(clean), updatedAt: Date.now() })
+  return 'renamed'
+}
+
+/** 把幾本書移到某部作品（同名就併進去，沒有就新建）；搬空的作品順手刪掉 */
+export async function moveBooks(bookIds: string[], seriesTitle: string): Promise<void> {
+  const clean = seriesTitle.trim()
+  if (!clean || bookIds.length === 0) return
+  await db.transaction('rw', db.books, db.series, async () => {
+    const targetId = await findOrCreateSeries(clean)
+    const now = Date.now()
+    const emptied = new Set<string>()
+    for (const book of await db.books.bulkGet(bookIds)) {
+      if (!book || book.seriesId === targetId) continue
+      emptied.add(book.seriesId)
+      await db.books.update(book.id, { seriesId: targetId, updatedAt: now })
+    }
+    await db.series.update(targetId, { updatedAt: now })
+    for (const id of emptied) {
+      if ((await db.books.where('seriesId').equals(id).count()) === 0) await db.series.delete(id)
+    }
+  })
 }
 
 export async function deleteBook(bookId: string): Promise<void> {
@@ -127,6 +155,9 @@ export async function requestPersistentStorage(): Promise<boolean> {
   if (await navigator.storage.persisted()) return true
   return navigator.storage.persist()
 }
+
+/** 匯入時沒選作品的書放這裡 */
+export const UNSORTED_SERIES = '未分類'
 
 async function findOrCreateSeries(title: string): Promise<string> {
   const key = seriesKey(title)
@@ -179,7 +210,7 @@ export async function importBooks(
         makeCover(firstPage),
         fingerprint(firstPage, draft.pages.length),
       ])
-      const seriesId = await findOrCreateSeries(draft.seriesTitle)
+      const seriesId = await findOrCreateSeries(draft.seriesTitle ?? UNSORTED_SERIES)
       const now = Date.now()
       await db.books.add({
         id,
