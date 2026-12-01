@@ -16,11 +16,24 @@ export interface PageSource {
   load: () => Promise<Blob>
 }
 
+/** 書是從哪裡匯入的：雲端來的書記住來源，重新匯入時才能跳過已經有的卷 */
+export interface BookSource {
+  kind: 'drive'
+  /** Google 雲端硬碟上這一卷的資料夾 id */
+  id: string
+}
+
 export interface DraftBook {
   title: string
   /** null = 從檔名和資料夾看不出作品名，匯入前要問使用者 */
   seriesTitle: string | null
   pages: PageSource[]
+  source?: BookSource
+}
+
+/** 丟出這種錯誤會讓整批匯入停下來（例如雲端連線過期），已經匯入完成的書會保留 */
+export class ImportStoppedError extends Error {
+  override name = 'ImportStoppedError'
 }
 
 /** 拖進來的資料夾裡的檔案：瀏覽器不會幫我們填路徑，要自己帶著 */
@@ -35,9 +48,11 @@ export interface ImportPlan {
   skipped: string[]
 }
 
-interface PathItem {
+export interface PathItem {
   path: string
   source: PageSource
+  /** 這張圖所屬那一本的來源；同一本裡的圖都一樣 */
+  bookSource?: BookSource
 }
 
 function dirOf(path: string): string {
@@ -70,7 +85,8 @@ export function groupIntoBooks(
     if (fallback.seriesTitle !== undefined) seriesTitle = fallback.seriesTitle
     else if (parent) seriesTitle = normalizeText(baseName(parent))
     else if (dir) seriesTitle = inferSeriesTitle(title)
-    books.push({ title, seriesTitle, pages })
+    const source = groupItems[0]?.bookSource
+    books.push(source ? { title, seriesTitle, pages, source } : { title, seriesTitle, pages })
   }
   return naturalSortBy(books, (b) => `${b.seriesTitle ?? ''}/${b.title}`)
 }

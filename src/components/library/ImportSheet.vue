@@ -1,11 +1,13 @@
 <script setup lang="ts">
-// 匯入面板：選檔案、選資料夾（電腦）、載入示範漫畫；看不出作品名時問要放哪部
-import { FileArchiveIcon, FolderOpenIcon, SparklesIcon } from '@lucide/vue'
+// 匯入面板：選檔案、選資料夾（電腦）、從 Google 雲端硬碟、載入示範漫畫；看不出作品名時問要放哪部
+import { ChevronLeftIcon, CloudDownloadIcon, FileArchiveIcon, FolderOpenIcon, SparklesIcon } from '@lucide/vue'
 import { useMediaQuery } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
 import { Button } from '@/components/ui/button'
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { useDrive } from '@/composables/useDrive'
 import { useImporter } from '@/composables/useImporter'
+import DriveBrowser from './DriveBrowser.vue'
 import SeriesPicker, { type SeriesOption } from './SeriesPicker.vue'
 
 const open = defineModel<boolean>('open', { required: true })
@@ -13,6 +15,21 @@ defineProps<{ options: SeriesOption[] }>()
 const { busy, progress, pending, importFiles, confirmPending, cancelPending, importDemo } = useImporter()
 // 手機瀏覽器選資料夾的支援很差，只在有滑鼠的裝置顯示
 const canPickFolder = useMediaQuery('(pointer: fine)')
+
+// 面板裡的第二層：Google 雲端硬碟瀏覽器
+const drive = useDrive()
+const view = ref<'menu' | 'drive'>('menu')
+watch(
+  open,
+  (isOpen) => {
+    if (!isOpen) return
+    // 先載入 Google 登入腳本：按「連線」時要馬上跳出視窗，不能等下載
+    drive.prepare()
+    view.value = drive.phase.value.kind === 'stopped' ? 'drive' : 'menu'
+  },
+  { immediate: true },
+)
+watch(drive.completed, () => (open.value = false))
 
 const fileInput = ref<HTMLInputElement>()
 const folderInput = ref<HTMLInputElement>()
@@ -43,8 +60,9 @@ watch(open, (isOpen) => {
 async function onConfirmSeries() {
   const title = seriesName.value.trim()
   if (!title) return
-  await confirmPending(title)
-  open.value = false
+  const result = await confirmPending(title)
+  // 雲端匯入中途停下來：留在面板上，顯示「繼續匯入」
+  if (!result?.stopped) open.value = false
 }
 
 async function onDemo() {
@@ -55,9 +73,21 @@ async function onDemo() {
 
 <template>
   <Sheet v-model:open="open">
-    <SheetContent side="bottom" class="mx-auto max-w-xl rounded-t-2xl border-x px-2 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:bottom-6 sm:rounded-2xl sm:border">
+    <SheetContent side="bottom" class="mx-auto max-h-[92dvh] max-w-xl rounded-t-2xl border-x px-2 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:bottom-6 sm:max-h-[calc(100dvh-3rem)] sm:rounded-2xl sm:border">
       <SheetHeader class="px-3">
-        <SheetTitle class="text-lg">匯入漫畫</SheetTitle>
+        <div class="flex items-center gap-1">
+          <Button
+            v-if="view === 'drive' && !busy && !pending"
+            variant="ghost"
+            size="icon"
+            class="-my-2 -ms-3"
+            aria-label="回到匯入方式"
+            @click="view = 'menu'"
+          >
+            <ChevronLeftIcon class="size-5" />
+          </Button>
+          <SheetTitle class="text-lg">{{ view === 'drive' ? '從 Google 雲端硬碟匯入' : '匯入漫畫' }}</SheetTitle>
+        </div>
         <SheetDescription>漫畫只會存在這台裝置的瀏覽器裡，不會上傳到任何地方。</SheetDescription>
       </SheetHeader>
 
@@ -86,6 +116,8 @@ async function onDemo() {
         </div>
       </form>
 
+      <DriveBrowser v-else-if="view === 'drive'" />
+
       <ul v-else class="flex flex-col">
         <li>
           <button type="button" class="flex w-full items-center gap-4 rounded-xl px-3 py-3.5 text-left hover:bg-accent" @click="fileInput?.click()">
@@ -102,6 +134,15 @@ async function onDemo() {
             <span>
               <span class="block font-medium">選擇資料夾</span>
               <span class="block text-sm text-muted-foreground">選整部作品的資料夾，裡面每卷一個資料夾，就會一次匯入整部</span>
+            </span>
+          </button>
+        </li>
+        <li>
+          <button type="button" class="flex w-full items-center gap-4 rounded-xl px-3 py-3.5 text-left hover:bg-accent" @click="view = 'drive'">
+            <span class="grid size-11 shrink-0 place-items-center rounded-lg bg-secondary"><CloudDownloadIcon class="size-5" /></span>
+            <span>
+              <span class="block font-medium">從 Google 雲端硬碟</span>
+              <span class="block text-sm text-muted-foreground">打開雲端硬碟裡的作品資料夾，整部下載到這台裝置</span>
             </span>
           </button>
         </li>

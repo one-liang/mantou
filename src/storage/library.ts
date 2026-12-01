@@ -2,7 +2,7 @@
 // v0.2 會在這一層加上 Supabase 同步（進度、書庫清單），UI 不用改。
 import { liveQuery } from 'dexie'
 import { fingerprint, makeCover } from '@/lib/images'
-import type { DraftBook } from '@/lib/importer'
+import { ImportStoppedError, type DraftBook } from '@/lib/importer'
 import { naturalCompare, seriesKey } from '@/lib/naming'
 import { db, type Book, type ReaderSettings, type Series } from './db'
 
@@ -177,13 +177,26 @@ export interface ImportProgress {
   pageCount: number
 }
 
+/** 已經從雲端匯入過的資料夾 id（書被刪掉就不算） */
+export async function importedSourceIds(): Promise<Set<string>> {
+  const keys = await db.books.orderBy('source.id').uniqueKeys()
+  return new Set(keys.map(String))
+}
+
 const PAGE_BATCH = 16
+
+export interface ImportResult {
+  imported: string[]
+  failed: string[]
+  /** 整批中途停下來的原因（例如雲端連線過期）；停下來之前完成的書照樣保留 */
+  stopped?: ImportStoppedError
+}
 
 /** 把整理好的書存進資料庫；回傳成功匯入的書 id */
 export async function importBooks(
   drafts: DraftBook[],
   onProgress?: (progress: ImportProgress) => void,
-): Promise<{ imported: string[]; failed: string[] }> {
+): Promise<ImportResult> {
   void requestPersistentStorage()
   const imported: string[] = []
   const failed: string[] = []
@@ -226,11 +239,13 @@ export async function importBooks(
         lastReadAt: null,
         progress: null,
         readerSettings: null,
+        ...(draft.source ? { source: draft.source } : {}),
       })
       await db.series.update(seriesId, { updatedAt: now })
       imported.push(id)
     } catch (error) {
       await db.pages.where('bookId').equals(id).delete()
+      if (error instanceof ImportStoppedError) return { imported, failed, stopped: error }
       failed.push(`${draft.title}（${error instanceof Error ? error.message : '匯入失敗'}）`)
     }
   }
