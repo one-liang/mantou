@@ -23,6 +23,8 @@
 - 路由用 hash 模式（`#/`），GitHub Pages 重新整理才不會 404。正式打包的 base 是 `/mantou/`。
 - 資料存在瀏覽器 IndexedDB（Dexie）。**UI 不可以直接 import `src/storage/db.ts`**，一律透過 `src/storage/library.ts`；v0.2 要在那一層加 Supabase 同步。
 - 漫畫圖檔永遠只存在使用者裝置上，不放進 repo（repo 是公開的）。示範漫畫是程式畫的合成圖（`src/lib/demo.ts`）。
+- Google 雲端硬碟匯入在 `src/lib/drive/`。**Drive 的 access token 和到期時間只放記憶體**（`auth.ts` 的模組變數），不可以寫進 localStorage、IndexedDB 或任何儲存，也不可以印到 console。Client ID 是公開資訊可以進 repo；client secret、API key 一律不放。
+- `requestAccessToken()`（`connectDrive()`）必須在點擊事件裡同步呼叫，前面不能有 `await`，不然彈窗會被擋；所以匯入面板一打開就預載 GIS 腳本。
 
 ## 指令
 

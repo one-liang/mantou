@@ -1,6 +1,7 @@
 // 瀏覽器內建資料庫（IndexedDB）的結構，用 Dexie 操作
 // UI 不要直接 import 這個檔案，一律透過 ./library.ts，v0.2 才能在那一層加上雲端同步
 import Dexie, { type EntityTable } from 'dexie'
+import type { BookSource } from '@/lib/importer'
 
 export type ReadingMode = 'paged' | 'scroll'
 export type ReadingDirection = 'rtl' | 'ltr'
@@ -42,6 +43,8 @@ export interface Book {
   lastReadAt: number | null
   progress: Progress | null
   readerSettings: ReaderSettings | null
+  /** 從 Google 雲端硬碟匯入的書才有：記住是哪個資料夾，重新匯入時跳過 */
+  source?: BookSource
 }
 
 export interface PageRecord {
@@ -61,4 +64,9 @@ db.version(1).stores({
   series: 'id, key, updatedAt',
   books: 'id, seriesId, lastReadAt, createdAt, fingerprint',
   pages: '[bookId+index], bookId',
+})
+
+// v2：加上「從哪裡匯入」的索引（Google 雲端硬碟的資料夾 id），舊資料不用轉換
+db.version(2).stores({
+  books: 'id, seriesId, lastReadAt, createdAt, fingerprint, source.id',
 })
