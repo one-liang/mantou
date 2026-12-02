@@ -21,7 +21,7 @@ export default defineConfig(({ command }) => ({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'favicon.ico', 'apple-touch-icon-180x180.png'],
       manifest: {
-        name: 'Mantou 饅頭',
+        name: 'Mantou',
         short_name: 'Mantou',
         description: '自用漫畫閱讀器：匯入自己的漫畫檔，電腦手機都能看',
         lang: 'zh-Hant-TW',

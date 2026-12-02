@@ -173,7 +173,6 @@ const { isOverDropZone } = useDropZone(dropZone, {
       <div class="mx-auto flex h-16 max-w-6xl items-center gap-2 px-3 sm:px-6">
         <h1 class="flex items-baseline gap-2 px-2">
           <span class="font-numeral text-[26px] leading-none font-[780] tracking-[0.01em]">Mantou</span>
-          <span class="text-sm font-medium text-muted-foreground">饅頭</span>
         </h1>
         <Button class="ms-auto" :disabled="busy" @click="importOpen = true"><PlusIcon />匯入</Button>
         <Button variant="ghost" size="icon" aria-label="設定" @click="settingsOpen = true"><Settings2Icon /></Button>

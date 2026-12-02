@@ -81,7 +81,7 @@ const version = __APP_VERSION__
           </div>
         </div>
 
-        <p class="py-5 text-xs text-muted-foreground tabular">Mantou 饅頭 v{{ version }}</p>
+        <p class="py-5 text-xs text-muted-foreground tabular">Mantou v{{ version }}</p>
       </div>
     </SheetContent>
   </Sheet>
