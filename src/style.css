@@ -4,8 +4,26 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * 書背直排作品名的「行基準」字型：只負責空白字元（unicode-range: U+20），其他字照常用系統字型。
+ * 直排時中文字的左右位置是對齊整行第一個字型（Android 是 Roboto、Windows 是 Segoe UI）的上下高度，
+ * 跟中文字型的高度不對稱，中文字會往右偏約 1px。把行基準換成 Noto Sans CJK 的高度（116% / 28.8%）就置中了。
+ * 檔案借用已經載入的 Archivo（數字用的字型），不會多下載。
+ */
+@font-face {
+  font-family: "Spine Strut";
+  src: url("../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  unicode-range: U+20;
+  ascent-override: 116%;
+  descent-override: 28.8%;
+  line-gap-override: 0%;
+  font-display: block;
+}
+
 @theme inline {
   --font-sans: system-ui, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  --font-spine: "Spine Strut", var(--font-sans);
   --font-heading: var(--font-sans);
   --font-numeral: "Archivo Variable", var(--font-sans);
   --color-ring: var(--ring);
