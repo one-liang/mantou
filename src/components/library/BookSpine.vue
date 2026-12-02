@@ -87,8 +87,9 @@ function onPress(event: PointerEvent) {
       :class="active ? '' : 'group-hover:-translate-y-1.5'"
       :style="{ width: `${SPINE}px`, background: colors.background, color: colors.foreground }"
     >
-      <!-- 直排時行高就是欄寬：粗體中文字比 1em 寬（Android 的 Noto 約 1.45em），行高太小左右會被 overflow 切掉 -->
-      <span class="writing-vertical max-h-[132px] overflow-hidden text-[15px] leading-[1.6] font-bold tracking-[0.06em] text-ellipsis whitespace-nowrap">
+      <!-- 直排時行高就是欄寬：粗體中文字比 1em 寬（Android 的 Noto 約 1.45em），行高太小左右會被 overflow 切掉。
+           font-spine 讓中文字左右置中（原因見 style.css 的 Spine Strut） -->
+      <span class="writing-vertical max-h-[132px] overflow-hidden font-spine text-[15px] leading-[1.6] font-bold tracking-[0.06em] text-ellipsis whitespace-nowrap">
         {{ seriesTitle }}
       </span>
       <span class="font-numeral text-[30px] leading-[0.85] font-[750]">{{ numeral }}</span>
