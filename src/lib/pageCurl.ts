@@ -439,22 +439,19 @@ export class PageCurlRenderer {
 
 // ───────── 圖片準備 ─────────
 
-/** 把一頁圖縮到畫面大小再解碼（在背景執行緒做），放進顯示卡比較快、也省記憶體 */
+/** 把一頁圖解碼、縮到畫面大小（瀏覽器在背景做），放進顯示卡比較快、也省記憶體 */
 export async function loadPageBitmap(url: string, maxWidth: number, maxHeight: number): Promise<ImageBitmap> {
-  const blob = await (await fetch(url)).blob()
-  const full = await createImageBitmap(blob)
-  const scale = Math.min(1, maxWidth / full.width, maxHeight / full.height)
-  if (scale > 0.97) return full
+  const img = new Image()
+  img.src = url
+  await img.decode()
+  const scale = Math.min(1, maxWidth / img.naturalWidth, maxHeight / img.naturalHeight)
+  if (scale > 0.97) return createImageBitmap(img)
+  const resizeWidth = Math.max(1, Math.round(img.naturalWidth * scale))
+  const resizeHeight = Math.max(1, Math.round(img.naturalHeight * scale))
   try {
-    const small = await createImageBitmap(full, {
-      resizeWidth: Math.max(1, Math.round(full.width * scale)),
-      resizeHeight: Math.max(1, Math.round(full.height * scale)),
-      resizeQuality: 'high',
-    })
-    full.close()
-    return small
+    return await createImageBitmap(img, { resizeWidth, resizeHeight, resizeQuality: 'high' })
   } catch {
-    return full
+    return createImageBitmap(img)
   }
 }
 

@@ -65,8 +65,17 @@ const TAP_TILT = 0.32
 let tween: gsap.core.Tween | null = null
 let flipId = 0
 
+// page 是父元件用 v-model 綁的：設了新值要等父元件重畫才讀得到。
+// 「上一次翻完」和「開始下一次翻頁」可能在同一瞬間（連按方向鍵），所以先把翻到哪頁記在這裡。
+let pendingPage: number | null = null
+const current = () => pendingPage ?? page.value
+function setPage(value: number) {
+  pendingPage = value
+  page.value = value
+}
+
 function canGo(dir: Dir) {
-  return dir === 'next' ? page.value < props.pageCount - 1 : page.value > 0
+  return dir === 'next' ? current() < props.pageCount - 1 : current() > 0
 }
 
 function render() {
@@ -147,7 +156,8 @@ onMounted(() => {
 
 function beginFlip(dir: Dir, anchor = 0.5, tilt = TAP_TILT) {
   if (!canGo(dir) || !curl) return false
-  const leaf = dir === 'next' ? page.value : page.value - 1
+  const now = current()
+  const leaf = dir === 'next' ? now : now - 1
   if (!curl.has(leaf)) {
     // 往後翻：要捲的就是畫面上這張圖，現場縮一下就好
     const img = baseImg.value
@@ -162,7 +172,7 @@ function beginFlip(dir: Dir, anchor = 0.5, tilt = TAP_TILT) {
   tween?.kill()
   updateColors()
   flipId++
-  flip.value = { dir, leaf, base: dir === 'next' ? page.value + 1 : page.value }
+  flip.value = { dir, leaf, base: dir === 'next' ? now + 1 : now }
   Object.assign(turn, { progress: 0, tilt, anchor })
   render()
   return true
@@ -183,7 +193,7 @@ function settle(complete: boolean, speed = 0, fromRest = false) {
     onUpdate: render,
     onComplete: async () => {
       tween = null
-      if (complete) page.value = f.dir === 'next' ? page.value + 1 : page.value - 1
+      if (complete) setPage(f.dir === 'next' ? f.base : f.leaf)
       // 等新頁畫上去再清掉 canvas，避免閃一下；中間又開始下一次翻頁就交給它
       await nextTick()
       requestAnimationFrame(() => {
@@ -206,7 +216,7 @@ function go(dir: Dir) {
     tween?.progress(1)
   }
   if (canAnimate.value && beginFlip(dir)) settle(true, 0, true)
-  else page.value += dir === 'next' ? 1 : -1
+  else setPage(current() + (dir === 'next' ? 1 : -1))
 }
 
 /** 手指按下的高度換成可翻邊上的位置（0 頂 1 底） */
@@ -251,6 +261,7 @@ function resetZoom() {
 }
 
 watch(page, () => {
+  pendingPage = null
   gsap.killTweensOf(zoom)
   Object.assign(zoom, { scale: 1, x: 0, y: 0 })
 })
@@ -348,7 +359,7 @@ function onPointerMove(e: PointerEvent) {
       const dir: Dir = (dx > 0) === rtl.value ? 'next' : 'prev'
       g.kind = 'turn'
       g.expected = (dir === 'next' ? 1 : -1) * (rtl.value ? 1 : -1)
-      if (canAnimate.value && beginFlip(dir, anchorAt(g.startY, dir === 'next' ? page.value : page.value - 1), 0)) {
+      if (canAnimate.value && beginFlip(dir, anchorAt(g.startY, dir === 'next' ? current() : current() - 1), 0)) {
         g.flip = flipId
       }
     } else {
