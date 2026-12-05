@@ -49,7 +49,7 @@ const version = __APP_VERSION__
           <div>
             <Label for="page-animation" class="text-sm font-medium">翻頁動畫</Label>
             <p class="mt-1 text-sm text-muted-foreground">
-              {{ store.prefersReducedMotion ? '系統開了「減少動態效果」，目前不會播放。' : '3D 翻書效果，關掉翻頁會更快。' }}
+              {{ store.prefersReducedMotion ? '系統開了「減少動態效果」，目前不會播放。' : '像 Google Play 圖書那樣的 3D 捲頁，關掉翻頁會更快。' }}
             </p>
           </div>
           <Switch id="page-animation" v-model="store.settings.pageAnimation" />
