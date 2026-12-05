@@ -642,8 +642,8 @@
       },
       {
         "name": "page-turn",
-        "value": "GSAP rotationY 0 → 180deg, perspective 2400px, settle clamp(0.12s, remaining × 0.6 / (1 + speed × 1.6), 0.6s), power2.out 完成 / power3.out 退回",
-        "purpose": "3D 翻頁；右往左以右緣為軸。進度 > 0.38 或速度 > 0.45px/ms 完成，反向 > 0.3px/ms 退回。"
+        "value": "WebGL 圓柱捲頁（半徑 = 頁寬 × 0.1，16–72px）+ GSAP 進度，點擊 0.62s power2.inOut，放開 settle clamp(0.14s, remaining × 0.62 / (1 + speed × 1.6), 0.62s)，power2.out 完成 / power3.out 退回",
+        "purpose": "對齊 Google Play 圖書的 3D 捲頁；右往左書背在右。手指上斜拉時下角先捲。進度 > 0.38 或速度 > 0.45px/ms 完成，反向 > 0.3px/ms 退回。"
       },
       {
         "name": "zoom",
